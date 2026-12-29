@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v6</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v7</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 6 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 7 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -468,6 +468,20 @@ function glassPane(hor, c, s, e, y0, y1, solid) {
   fr(s, e, y0, 0.14); fr(s, e, y1-0.14, 0.14); fr(s, s+0.14, y0, y1-y0); fr(e-0.14, e, y0, y1-y0); fr(u-0.06, u+0.06, y0, y1-y0);
   if (solid) hor ? col(s, c-0.2, e, c+0.2) : col(c-0.2, s, c+0.2, e);
 }
+// a sliding glass leaf on the inner track: built closed over [s, e], slides by 'by' along the wall to stack behind the fixed half.
+// Starts open. While closed it blocks walking (cr = live collider box).
+function slideLeaf(hor, c, s, e, y0, y1, by, off) {
+  const L = e - s, u = (s + e)/2, g = new THREE.Group(); scene.add(g);
+  hor ? g.position.set(u, 0, c + off) : g.position.set(c + off, 0, u);
+  const b = (du, y, l, h, d, m) => hor ? B(du, y, 0, l, h, d, m, g, false) : B(0, y, du, d, h, l, m, g, false);
+  b(0, y0, L, y1 - y0, 0.05, GLASS);
+  b(0, y0, L, 0.14, 0.12, FRAME); b(0, y1 - 0.14, L, 0.14, 0.12, FRAME); b(-L/2 + 0.07, y0, 0.14, y1 - y0, 0.12, FRAME); b(L/2 - 0.07, y0, 0.14, y1 - y0, 0.12, FRAME);
+  b(Math.sign(-by)*(L/2 - 0.22), 3.0, 0.06, 1.2, 0.2, M('#b9bcbf', {metalness:.85, roughness:.25}));        // pull handle on the leading edge
+  const cr = [0, 0, 0, 0]; colliders.push(cr);
+  const o = {g, k:'p', dx: hor ? by : 0, dz: hor ? 0 : by, open: true, cr, base: g.position.clone(),
+             box: hor ? [s, c - 0.25, e, c + 0.25] : [c - 0.25, s, c + 0.25, e]};
+  OPENABLE.push(o); return o;
+}
 function curtains(hor, c, inSide, s, e, top, color) {
   const off = c + inSide*(T/2 + 0.3), m = FAB(color, 'rough_linen', THREE.DoubleSide);
   for (const [a,b] of [[s-1.0, s+0.4],[e-0.4, e+1.0]]) {
@@ -515,6 +529,7 @@ function wall(x1, z1, x2, z2, a, b, ops = []) {
     if (o.t === 'slide') {                  // sliding glass door: one fixed half, one open half
       const mid = (o.s + o.e)/2;
       glassPane(hor, c, o.s, mid, 0, head, true);
+      slideLeaf(hor, c, mid - 0.05, o.e, 0, head - 0.12, -(o.e - mid - 0.1), (o.in || 1)*0.13);
       hor ? B((o.s+o.e)/2, head-0.12, c, o.e-o.s, 0.12, 0.2, FRAME) : B(c, head-0.12, (o.s+o.e)/2, 0.2, 0.12, o.e-o.s, FRAME);
       if (o.curtain) curtains(hor, c, o.in, o.s, o.e, head, o.curtain);
       if (o.standout) {                     // standout balcony: narrow open ledge with a railing
@@ -662,9 +677,11 @@ B(12, H - 0.75, 2.8, T, 0.75, 5.6 + T, M('#f7f5f0', {roughness:1}));   // beam w
   const pw = (z1 - z0)/4 + 0.06;
   for (let i = 0; i < 4; i++) {
     const zc = z0 + pw/2 + i*((z1 - z0 - pw)/3), xx = x + (i % 2 ? 0.07 : -0.07), hh = H - 0.37;
-    B(xx, 0.12, zc, 0.04, hh, pw - 0.1, GLASS, scene, false);
-    for (const dz of [-pw/2 + 0.04, pw/2 - 0.04]) B(xx, 0.12, zc + dz, 0.07, hh, 0.08, AL, scene, false);
-    B(xx, 0.12, zc, 0.07, 0.1, pw, AL, scene, false); B(xx, 0.12 + hh - 0.1, zc, 0.07, 0.1, pw, AL, scene, false);
+    const step = (z1 - z0 - pw)/3, pg = (i === 1 || i === 2) ? slideG(scene, 0, (i === 1 ? -1 : 1)*step) : scene;
+    B(xx, 0.12, zc, 0.04, hh, pw - 0.1, GLASS, pg, false);
+    for (const dz of [-pw/2 + 0.04, pw/2 - 0.04]) B(xx, 0.12, zc + dz, 0.07, hh, 0.08, AL, pg, false);
+    B(xx, 0.12, zc, 0.07, 0.1, pw, AL, pg, false); B(xx, 0.12 + hh - 0.1, zc, 0.07, 0.1, pw, AL, pg, false);
+    if (pg !== scene) B(xx + 0.06, 3.0, zc + (i === 1 ? -1 : 1)*(pw/2 - 0.2), 0.05, 1.2, 0.06, M('#b9bcbf', {metalness:.85, roughness:.25}), pg, false);
   }
   col(x - 0.3, 0, x + 0.3, 5.6);
 }
@@ -728,6 +745,22 @@ function chair(g, x, z, ry, c, cushion) {
   for (const sx of [-1,1]) for (const sz of [-1,1]) B(sx*0.55, 0, sz*0.55, 0.12, 1.45, 0.12, c, h);
   B(0, 1.45, 0, 1.35, 0.15, 1.35, c, h); B(0, 1.6, 0.0, 1.2, 0.12, 1.2, cushion, h);
   B(0, 1.6, -0.62, 1.35, 1.6, 0.12, c, h);
+}
+// office chair: 5-star base on castors, gas-lift column, padded seat, mesh back and armrests. Faces -z (towards the desk)
+function officeChair(g) {
+  const BLK = M('#1c1d20', {roughness:.45}), MET = M('#9a9ea3', {metalness:.8, roughness:.3}), MESH = M('#2b2d31', {roughness:.85}), SEAT = M('#26282c', {roughness:.8});
+  for (let i = 0; i < 5; i++) {
+    const a = i*Math.PI*2/5, arm = new THREE.Group(); arm.rotation.y = a; g.add(arm);
+    B(0, 0.17, 0.42, 0.13, 0.07, 0.84, BLK, arm); C(0, 0, 0.8, 0.07, 0.14, BLK, arm);   // spoke + castor
+  }
+  C(0, 0.2, 0, 0.12, 0.25, BLK, g); C(0, 0.45, 0, 0.06, 0.95, MET, g);                 // hub + gas lift
+  B(0, 1.4, 0.05, 0.5, 0.08, 0.5, BLK, g);                                               // tilt mechanism
+  RB(0, 1.48, 0.0, 1.55, 0.26, 1.5, SEAT, g, 0.1);                                       // seat cushion
+  B(0, 1.55, 0.78, 0.3, 0.12, 0.25, BLK, g); B(0, 1.6, 0.86, 0.12, 1.0, 0.12, BLK, g);  // back support spine
+  const back = new THREE.Group(); back.position.set(0, 2.0, 0.85); back.rotation.x = 0.12; g.add(back);
+  RB(0, 0, 0, 1.4, 1.9, 0.08, BLK, back, 0.08); B(0, 0.08, -0.045, 1.22, 1.72, 0.02, MESH, back);   // frame + mesh
+  RB(0, 1.55, -0.1, 0.9, 0.4, 0.12, SEAT, back, 0.06);                                    // headrest
+  for (const sx of [-1, 1]) { B(sx*0.72, 1.55, 0.25, 0.08, 0.6, 0.08, BLK, g); RB(sx*0.72, 2.15, 0.15, 0.22, 0.09, 0.85, SEAT, g, 0.04); }   // armrests
 }
 function plant(x, z, s = 1, potC = '#b9774f') {
   C(x, 0, z, 0.55*s, 1.3*s, potC);
@@ -835,6 +868,15 @@ sun.target.position.set(17, 0, 17); scene.add(sun, sun.target);
 const tvG = item(17.25, 32.475, Math.PI, 6.2, 1.4, (g,w,d) => { B(0,0.5,0,w,1.2,d,'#3f3833',g); for (const sx of [-1,1]) B(sx*(w/2-0.3),0,0,0.15,0.5,d-0.3,'#2a2622',g); B(-2.2,1.7,0,0.4,1.1,0.4,'#c7a27a',g); C(2.3,1.7,0,0.25,0.8,'#e9e3d6',g); B(0,1.7,0.2,3.0,0.28,0.4,'#1d1d1d',g); });
 // Sony Bravia 2 32" (about 730 x 435 x 80 mm), wall-mounted above the TV unit
 painting(17.25, 4.5, 33.1, 2.42, 1.43, '-z', null).material[5] = M('#0b0d10', {roughness:.18, metalness:.4});
+// Airtel Xstream Wi-Fi 6 router: house centre is the passage / living junction, so it sits high (about 6'8") on the living-room
+// wall next to the passage, on a small shelf with its antennas up, in clear line of sight of every room's door
+{ const W = M('#f4f4f2', {roughness:.35}), x = 18.0, z = 16.03, y = 6.6;
+  B(x, y, z + 0.35, 1.3, 0.06, 0.7, '#e9e2d6');                                                  // wall shelf
+  RB(x, y + 0.06, z + 0.32, 0.85, 0.16, 0.6, W, scene, 0.04);                                    // router body
+  for (let i = 0; i < 4; i++) B(x - 0.48 + i*0.32, y + 0.2, z + 0.06, 0.06, 0.55, 0.04, W);      // 4 antennas
+  for (let i = 0; i < 4; i++) B(x - 0.24 + i*0.12, y + 0.14, z + 0.625, 0.04, 0.02, 0.01, M('#3fd07a', {emissive:'#3fd07a', emissiveIntensity:1}));   // status lights
+  B(x + 0.5, 3.0, z + 0.02, 0.03, y - 3.0, 0.03, '#f0ede6');                                     // cable cover down to the socket
+}
 /* L-shaped sofa: long run on the bedroom-wall side, return along the kitchen wall stopping just short of the kitchen entrance;
    a matching single seat on the other side of the entrance, so the entrance itself stays free */
 const SF = FAB('#6f7f8c'), SB = FAB('#5b6874'), SA = FAB('#e0a46c', 'velour_velvet'), sR = (x, y, z, w, h, d, m, r = 0.12) => RB(x, y, z, w, h, d, m, scene, r);
@@ -984,12 +1026,15 @@ fronts('z', 26.375, -1, 25.4, 0.38, 2.82, [[1.6,'k'], [1.7,'dd'], [1.775,'d']]);
 // open worktop on its left for the side vents, ~2" gap behind for the rear vent
 item(26.4, 27.3, Math.PI, 1.77, 1.44, (g,w,d) => {
   RB(0, 0, 0, w, 0.98, d, M('#16171a', {roughness:.35}), g, 0.05);                     // black body
-  B(-0.2, 0.08, d/2 + 0.002, w - 0.55, 0.82, 0.02, M('#0b0c0e', {roughness:.05, metalness:.3}), g);   // glass door
-  B(-0.2, 0.12, d/2 + 0.014, w - 0.75, 0.74, 0.005, M('#2a2d33', {roughness:.08}), g);
+  B(-0.2, 0.08, d/2 - 0.01, w - 0.6, 0.8, 0.01, M('#2c2a27', {roughness:.7}), g);                      // oven cavity
+  C(-0.2, 0.1, 0.1, 0.42, 0.03, M('#cfd6da', {roughness:.05, transparent:true, opacity:.8}), g);         // turntable
+  const md = hingeG(g, -0.2 - (w - 0.55)/2, 0, d/2, -1.75), mw = w - 0.55;                                // door hinged on the left
+  B(mw/2, 0.08, 0.012, mw, 0.82, 0.02, M('#0b0c0e', {roughness:.05, metalness:.3}), md);                 // glass door
+  B(mw/2, 0.12, 0.024, mw - 0.2, 0.74, 0.005, M('#2a2d33', {roughness:.08}), md);
+  B(mw - 0.06, 0.25, 0.05, 0.04, 0.45, 0.05, '#8d9296', md);                                              // door handle
   B(w/2 - 0.22, 0.08, d/2 + 0.004, 0.36, 0.82, 0.02, M('#202226', {roughness:.3}), g);  // control panel on the right
   B(w/2 - 0.22, 0.72, d/2 + 0.016, 0.24, 0.08, 0.005, M('#7fd4ff', {emissive:'#7fd4ff', emissiveIntensity:.7}), g);
   C(w/2 - 0.22, 0.42, d/2 + 0.02, 0.08, 0.04, '#8d9296', g).rotation.x = Math.PI/2;
-  B(w/2 - 0.42, 0.25, d/2 + 0.04, 0.04, 0.45, 0.05, '#8d9296', g);                       // door handle
   for (let i = 0; i < 8; i++) B(-w/2 - 0.004, 0.3 + i*0.06, -0.1, 0.01, 0.025, 0.8, '#3a3c40', g);   // vent slots on the left side
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) B(sx*(w/2 - 0.12), -0.02, sz*(d/2 - 0.12), 0.1, 0.02, 0.1, '#111', g);
 }, false).position.y = 2.97;
@@ -1018,7 +1063,24 @@ for (let i = 0; i < 4; i++) wallCol('z', 27.075, -1, nx[i], nx[i+1], FULL);
 { const led = new THREE.MeshStandardMaterial({color:'#fff6e6', emissive:'#ffd9a0', emissiveIntensity:0, roughness:1});
   B(28.3, 4.96, 27.2, 5.6, 0.03, 0.06, led, scene, false); B(31.3, 4.96, 21.4, 0.06, 0.03, 1.9, led, scene, false);
   roomLights.kitchen.list.push({L:null, m:led}); }
-item(24.0, 27.05, Math.PI, 2.3, 2.2, (g,w,d) => { const st = M('#c3c8cc', {metalness:.55, roughness:.35}); B(0,0,0,w,6.0,d,st,g); B(0,4.05,d/2+0.01,w-0.05,0.03,0.02,'#7c8388',g); B(w/2-0.25,2.4,d/2+0.08,0.06,1.4,0.08,'#7c8388',g); B(w/2-0.25,4.4,d/2+0.08,0.06,1.0,0.08,'#7c8388',g); });
+// dual-door fridge (6 ft): freezer on top, fridge below. Hinges on the wall side, handles on the open side, so both doors
+// swing from left to right towards the wall. Tap each door to open it.
+item(24.0, 27.05, Math.PI, 2.3, 2.2, (g,w,d) => {
+  const st = M('#c3c8cc', {metalness:.55, roughness:.35}), LIN = M('#f2f3f1', {roughness:.5}), SH = M('#dfe6ea', {roughness:.1, transparent:true, opacity:.7}), HD = '#7c8388', t = 0.12;
+  B(0, 0, -t/2, w, 6.0, d - t, st, g);
+  const fz = d/2 - t + 0.005;
+  B(0, 0.25, fz, w - 0.16, 3.65, 0.01, LIN, g); B(0, 4.2, fz, w - 0.16, 1.65, 0.01, LIN, g);               // inner liners
+  for (const y of [1.1, 2.0, 2.9, 5.0]) B(0, y, fz + 0.02, w - 0.2, 0.03, 0.05, SH, g);                  // glass shelves
+  B(0, 0.35, fz + 0.03, w - 0.3, 0.6, 0.05, SH, g);                                                       // crisper
+  const food = [['#e8b04a', -0.6, 1.13, 0.35, 0.5], ['#c9483b', -0.1, 1.13, 0.3, 0.35], ['#7aa65a', 0.55, 2.03, 0.5, 0.3], ['#f4f1e8', -0.45, 2.03, 0.3, 0.6], ['#5b8fc7', 0.4, 2.93, 0.35, 0.45], ['#e7e2d4', -0.5, 4.25, 0.7, 0.4], ['#cfe3ef', 0.4, 4.25, 0.5, 0.5]];
+  for (const [c, x, y, fw, fh] of food) B(x, y, fz + 0.04, fw, fh, 0.03, c, g);
+  for (const [y0, h, hy, hh] of [[0, 4.03, 2.4, 1.4], [4.07, 1.93, 4.4, 1.0]]) {                          // fridge door, freezer door
+    const dg = hingeG(g, w/2, 0, d/2 - t, 1.6);
+    B(-w/2, y0, t/2, w - 0.01, h, t, st, dg);
+    B(-w + 0.25, hy, t + 0.04, 0.06, hh, 0.08, HD, dg);                                                   // handle on the open side
+    for (const by of (h > 3 ? [0.6, 1.6, 2.6, 3.4] : [0.5, 1.3])) B(-w/2, y0 + by, -0.12, w - 0.3, 0.3, 0.22, LIN, dg);   // door bins
+  }
+});
 
 // kitchen doorway curtain: rod on the living-room side, curtain gathered and tied back on the fridge side
 { const xr = 22.5 - T/2 - 0.18, top = 7.75, CHRR = M('#b9a27a', {metalness:.7, roughness:.35});
@@ -1042,29 +1104,46 @@ item(24.0, 27.05, Math.PI, 2.3, 2.2, (g,w,d) => { const st = M('#c3c8cc', {metal
   col(xr - 0.22, 25.65, xr + 0.15, 26.45); }
 
 /* ---------- dry balcony ---------- */
-// real sizes: Samsung Ecobubble 7 kg top-load 540 x 857 x 568 mm (W x H x D); Bosch 14-place free-standing dishwasher 600 x 845 x 600 mm
+// real sizes: Samsung Ecobubble 7 kg top-load WA70CG4240BW 540 x 857 x 568 mm (W x H x D); Bosch 14-place free-standing dishwasher 600 x 845 x 600 mm
+// tap the washer: it rolls out on its 4 cm wheel stand and the lid lifts; tap again to close and push it back. Tap the dishwasher door to drop it open.
 item(23.775, 17.2, Math.PI/2, 2.4, 2.1, (g,w,d) => {          // back to the wall, fronts face along the balcony
   const KAD = M('#26282b', {roughness:.35});                                        // black kadappa: two side walls + 40 mm slab
-  const WW = 1.77, WH = 2.81, WD = 1.86, TR = 0.33, DW = 1.97, DH = 2.77, DD = 1.97, SLAB = TR + WH + 0.12;
+  const WW = 1.77, WH = 2.81, WD = 1.86, TR = 0.13, DW = 1.97, DH = 2.77, DD = 1.97, SLAB = TR + WH + 0.12;
   B(-w/2+0.065, 0, 0, 0.13, SLAB, d, KAD, g); B(w/2-0.065, 0, 0, 0.13, SLAB, d, KAD, g); B(0, SLAB, 0, w, 0.13, d, KAD, g);
-  // wheeled trolley stand, so the washer slides out to open its lid
-  B(0, 0.2, 0.05, WW + 0.1, 0.08, WD + 0.05, '#8d9296', g);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { C(sx*(WW/2 - 0.05), 0, 0.05 + sz*(WD/2 - 0.05), 0.09, 0.2, '#2a2a2a', g); }
-  // washer body, glass lid, rear control panel
+  // washer + its stand ride together: slide 1.75 ft out so the lid clears the slab
+  const wg = slideG(g, 0, 1.75), wo = OPENABLE[OPENABLE.length - 1];
+  // 4 cm (0.13 ft) movable stand: steel frame on 4 locking castors
+  const FR = M('#7d8287', {metalness:.6, roughness:.35});
+  B(0, 0.06, 0.05, WW + 0.08, 0.05, WD + 0.06, FR, wg);
+  for (const sx of [-1, 1]) B(sx*(WW/2 + 0.02), 0.06, 0.05, 0.04, 0.07, WD + 0.06, FR, wg);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = C(sx*(WW/2 - 0.08), 0.035, 0.05 + sz*(WD/2 - 0.08), 0.035, 0.05, '#2a2a2a', wg); c.rotation.z = Math.PI/2; }
+  // washer body, rear control panel, glass lid on a rear hinge
   const wz = 0.05;
-  RB(0, TR, wz, WW, WH - 0.2, WD, M('#f3f3f1', {roughness:.3}), g, 0.06);
-  B(0, TR + WH - 0.2, wz + 0.22, WW - 0.1, 0.05, WD - 0.6, M('#3d4855', {roughness:.08, metalness:.2}), g);
-  RB(0, TR + WH - 0.2, wz - WD/2 + 0.2, WW, 0.2, 0.4, M('#e6e6e3', {roughness:.3}), g, 0.04);
-  B(0, TR + WH - 0.12, wz - WD/2 + 0.41, 0.8, 0.1, 0.02, M('#1f5f9a', {emissive:'#1f5f9a', emissiveIntensity:.5}), g);
-  B(0, TR + 0.15, wz + WD/2 + 0.005, WW - 0.3, 0.05, 0.01, '#c9c9c5', g);
-  // dishwasher standing on the slab: steel body, door with top handle and control strip
-  const dy = SLAB + 0.13, STEEL = M('#c9cdd0', {metalness:.65, roughness:.28});
-  B(0, dy, 0, DW, DH, DD - 0.06, STEEL, g);
-  B(0, dy, DD/2 - 0.03, DW, DH - 0.02, 0.06, STEEL, g);
-  B(0, dy + DH - 0.28, DD/2 + 0.005, DW - 0.1, 0.22, 0.01, '#2a2c30', g);
-  B(0.55, dy + DH - 0.17, DD/2 + 0.012, 0.25, 0.05, 0.005, M('#9fd0ff', {emissive:'#9fd0ff', emissiveIntensity:.6}), g);
-  B(0, dy + DH - 0.45, DD/2 + 0.07, 1.1, 0.05, 0.06, '#8d9296', g);
-  B(0, dy, DD/2 - 0.01, DW - 0.02, 0.18, 0.04, '#3a3c40', g);
+  RB(0, TR, wz, WW, WH - 0.2, WD, M('#f3f3f1', {roughness:.3}), wg, 0.06);
+  B(0, TR + WH - 0.205, wz + 0.22, WW - 0.3, 0.01, WD - 0.8, M('#2a2d31', {roughness:.6}), wg);          // tub opening under the lid
+  RB(0, TR + WH - 0.2, wz - WD/2 + 0.2, WW, 0.2, 0.4, M('#e6e6e3', {roughness:.3}), wg, 0.04);
+  B(0, TR + WH - 0.12, wz - WD/2 + 0.41, 0.8, 0.1, 0.02, M('#1f5f9a', {emissive:'#1f5f9a', emissiveIntensity:.5}), wg);
+  B(0, TR + 0.15, wz + WD/2 + 0.005, WW - 0.3, 0.05, 0.01, '#c9c9c5', wg);
+  const lid = new THREE.Group(); lid.position.set(0, TR + WH - 0.2, wz - WD/2 + 0.4); wg.add(lid); wo.lid = lid; wo.lidA = -1.45;
+  B(0, 0, (WD - 0.4)/2, WW - 0.06, 0.05, WD - 0.42, M('#3d4855', {roughness:.08, metalness:.2, transparent:true, opacity:.75}), lid);
+  B(0, 0.05, WD - 0.5, 0.6, 0.03, 0.08, '#c9c9c5', lid);                                                 // lid grip
+  // dishwasher standing on the slab: steel body with dark tub and two racks, door hinged at the bottom
+  const dy = SLAB + 0.13, STEEL = M('#c9cdd0', {metalness:.65, roughness:.28}), TUB = M('#3a3e43', {metalness:.5, roughness:.4}), WIRE = M('#d9dcdf', {metalness:.7, roughness:.3});
+  B(0, dy, -0.05, DW, DH, DD - 0.1, STEEL, g);
+  B(0, dy + 0.12, DD/2 - 0.145, DW - 0.14, DH - 0.24, 0.01, TUB, g);                                      // inner tub face
+  for (const ry of [0.5, 1.55]) {                                                                          // lower + upper racks
+    const y = dy + ry;
+    for (const sx of [-1, 1]) B(sx*(DW/2 - 0.12), y, DD/2 - 0.45, 0.03, 0.25, 0.6, WIRE, g);
+    B(0, y, DD/2 - 0.16, DW - 0.24, 0.25, 0.03, WIRE, g); B(0, y, DD/2 - 0.45, DW - 0.24, 0.02, 0.6, WIRE, g);
+    for (let i = 0; i < 6; i++) RB(-0.6 + i*0.24, y + 0.02, DD/2 - 0.4, 0.04, ry < 1 ? 0.7 : 0.4, ry < 1 ? 0.7 : 0.4, M('#f4f4f2', {roughness:.3}), g, 0.02);   // plates / cups
+  }
+  const dd = hingeG(g, 0, dy + 0.02, DD/2 - 0.08, 1.5, 'rx');                                              // drops forward to flat
+  B(0, -0.02, 0.05, DW, DH - 0.02, 0.06, STEEL, dd);
+  B(0, -0.02, -0.005, DW - 0.2, DH - 0.25, 0.02, TUB, dd);                                                 // inner door liner
+  B(0, DH - 0.3, 0.085, DW - 0.1, 0.22, 0.01, '#2a2c30', dd);
+  B(0.55, DH - 0.19, 0.092, 0.25, 0.05, 0.005, M('#9fd0ff', {emissive:'#9fd0ff', emissiveIntensity:.6}), dd);
+  B(0, DH - 0.47, 0.15, 1.1, 0.05, 0.06, '#8d9296', dd);                                                   // handle
+  B(0, -0.02, 0.07, DW - 0.02, 0.18, 0.04, '#3a3c40', dd);
 });
 // kadappa slab continuing the kitchen worktop line along the same wall, same height (top 2.97 ft), with a big utility sink
 { const KD = M('#26282b', {roughness:.35}), x1 = 30.475, x2 = 32.275, z1 = 16.0, z2 = 19.775, cx = (x1+x2)/2;
@@ -1134,7 +1213,7 @@ loft(1.725, 5.825, 3.3, 10.4, 7.95, '+x', '#f4efe6', 3);                        
 // study desk on the balcony-side wall, beside the bedside table
 const deskG = item(4.5, 6.725, 0, 3.8, 1.8, (g,w,d) => { B(0,2.4,0,w,0.12,d,'#e9e2d6',g); B(-w/2+0.08,0,0,0.12,2.4,d,'#e9e2d6',g); B(w/2-0.7,0,0,1.3,2.4,d-0.05,'#e9e2d6',g); B(-0.4,2.52,-0.2,1.4,0.9,0.08,'#1d1d1d',g); B(-0.4,2.52,0.3,1.2,0.04,0.45,'#d0d0cc',g); });
 swapModel(deskG, 'desklamp', {keep:true, h:1.6, w:1, d:1, x:1.15, y:2.52, z:-0.35});
-item(4.1, 8.1, 0, 1.4, 1.4, g => chair(g, 0, 0, 0, '#2e2a26', '#d9895f'), false);
+item(4.3, 8.35, 0, 2.0, 2.0, g => officeChair(g), false);                         // your office chair, tucked at the desk, back to the room
 B(4.5, 5.4, 6.225, 3.8, 0.1, 0.8, '#e9e2d6'); B(3.7, 5.5, 6.25, 0.3, 0.9, 0.6, '#c4886a'); B(4.1, 5.5, 6.25, 0.25, 0.8, 0.6, '#4a5a7c'); B(5.1, 5.5, 6.25, 0.6, 0.5, 0.5, '#7b927d');
 painting(6.8, 5.4, 15.54, 2.4, 1.8, '-z', natureTex('forest'));
 fan(6.75, 10.7);
@@ -1483,11 +1562,13 @@ function tapAt(x, y) {                                              // tap or cl
   if (mode !== 'walk') return;
   ndc.set(x/innerWidth*2 - 1, -(y/innerHeight)*2 + 1); ray.setFromCamera(ndc, camera);
   const shown = o => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return true; };
-  const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object) && h.object.material !== GLASS && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.3));
+  const opener = o => { for (let n = o; n; n = n.parent) if (OPENABLE.some(q => q.g === n)) return true; return false; };
+  const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object) && (opener(h.object) || (h.object.material !== GLASS && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.3))));
   if (!hit || hit.distance > 11) return;
   for (let n = hit.object; n; n = n.parent) {
     const d = DOORS.find(d => d.g === n); if (d) { flipDoor(d); return; }
-    const o = OPENABLE.find(o => o.g === n); if (o) { o.open = !o.open; return; }
+    const o = OPENABLE.find(o => o.g === n);
+    if (o) { if (o.box && o.open && pos.x > o.box[0]-RAD && pos.x < o.box[2]+RAD && pos.z > o.box[1]-RAD && pos.z < o.box[3]+RAD) return; o.open = !o.open; return; }
   }
 }
 let noteT = 0;
@@ -1672,7 +1753,10 @@ function loop(now) {
     for (const o of OPENABLE) {
       if (o.k === 'r') o.g.rotation.y += ((o.open ? o.a : 0) - o.g.rotation.y)*k;
       else if (o.k === 'rx') o.g.rotation.x += ((o.open ? o.a : 0) - o.g.rotation.x)*k;
-      else { o.g.position.x += ((o.open ? o.dx : 0) - o.g.position.x)*k; o.g.position.z += ((o.open ? o.dz : 0) - o.g.position.z)*k; }
+      else if (o.base) { const p = o.g.position; p.x += (o.base.x + (o.open ? o.dx : 0) - p.x)*k; p.z += (o.base.z + (o.open ? o.dz : 0) - p.z)*k;
+        o.cr.splice(0, 4, ...(o.open ? [0, 0, 0, 0] : o.box)); }
+      else { o.g.position.x += ((o.open ? o.dx : 0) - o.g.position.x)*k; o.g.position.z += ((o.open ? o.dz : 0) - o.g.position.z)*k;
+        if (o.lid) { const out = Math.hypot(o.g.position.x, o.g.position.z) > 0.9*Math.hypot(o.dx, o.dz); o.lid.rotation.x += ((o.open && out ? o.lidA : 0) - o.lid.rotation.x)*k; } }
     } }
   if (HQ && composer) composer.render(); else renderer.render(scene, camera);
   drawMap();
