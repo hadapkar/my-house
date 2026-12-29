@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v8</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v9</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 8 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 9 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -669,8 +669,10 @@ function gallery(x1, z1, x2, z2) {
 gallery(22.5,15.8,32.5,15.8); B(32.5, 0, 15.8, 0.6, H, 0.6, EDGE);
 parapet(4.7,26,4.7,33.4);
 B(12, H - 0.75, 2.8, T, 0.75, 5.6 + T, M('#f7f5f0', {roughness:1}));   // beam where the old balcony wall stood: the balcony is now part of the master bedroom
-{ // floor-to-ceiling sliding glass on the old railing line, 4 panels on two tracks
-  const AL = M('#3a3d42', {roughness:.4, metalness:.6}), x = 4.7, z0 = 0.225, z1 = 5.375;
+{ // the balcony's own glass railing stays on its edge (x 4.7); the new 4-panel sliding glass runs just inside it, on two tracks
+  const AL = M('#3a3d42', {roughness:.4, metalness:.6}), x = 5.0, z0 = 0.225, z1 = 5.375;
+  B(4.7, 0, 2.8, 0.25, 0.5, 5.6, side('ext')); B(4.7, 0.5, 2.8, 0.05, 2.9, 5.2, GLASS, scene, false); B(4.7, 3.4, 2.8, 0.2, 0.1, 5.4, '#8e8e8e');   // glass railing: kerb, glass, top rail
+  for (const z of [0.4, 2.8, 5.2]) B(4.7, 0.5, z, 0.08, 2.95, 0.08, '#8e8e8e');                        // railing posts
   B(x, 0, (z0+z1)/2, 0.3, 0.12, z1-z0, AL); B(x, H - 0.25, (z0+z1)/2, 0.3, 0.25, z1-z0, AL);
   const pw = (z1 - z0)/4 + 0.06;
   for (let i = 0; i < 4; i++) {
@@ -681,7 +683,7 @@ B(12, H - 0.75, 2.8, T, 0.75, 5.6 + T, M('#f7f5f0', {roughness:1}));   // beam w
     B(xx, 0.12, zc, 0.07, 0.1, pw, AL, pg, false); B(xx, 0.12 + hh - 0.1, zc, 0.07, 0.1, pw, AL, pg, false);
     if (pg !== scene) B(xx + 0.06, 3.0, zc + (i === 1 ? -1 : 1)*(pw/2 - 0.2), 0.05, 1.2, 0.06, M('#b9bcbf', {metalness:.85, roughness:.25}), pg, false);
   }
-  col(x - 0.3, 0, x + 0.3, 5.6);
+  col(4.5, 0, x + 0.3, 5.6);
 }
 
 /* ---------- furniture pieces ---------- */
@@ -1218,17 +1220,27 @@ fan(6.75, 10.7);
 
 /* ---------- cat corner in the balcony side of the master bedroom ---------- */
 { const PLY = M('#d9b88c', {roughness:.6}), SIS = M('#c8a878', {roughness:1}), CUSH = FAB('#9fb3a5'), wz = 5.375;   // against the bedroom 2 wall, facing the bedroom
-  // sisal scratching post with a top platform: the first step up
-  B(11.0, 0, 4.65, 1.4, 0.12, 1.4, PLY); C(11.0, 0.12, 4.65, 0.22, 2.3, SIS); B(11.0, 2.42, 4.65, 1.4, 0.1, 1.4, PLY); RB(11.0, 2.52, 4.65, 1.2, 0.12, 1.2, CUSH, scene, 0.05);
-  col(10.3, 3.95, 11.7, 5.35);
+  // the building's drain pipe runs floor to ceiling here: wrapped in coconut (coir) rope so the cat can climb it
+  const COIR = canvasTex(64, 256, (x, w, h) => {
+    x.fillStyle = '#7a5530'; x.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 8) {                                   // one rope turn every 8 px, slightly slanted, with fibres
+      const g = x.createLinearGradient(0, y, 0, y + 8); g.addColorStop(0, '#5a3d22'); g.addColorStop(0.5, '#a97c4c'); g.addColorStop(1, '#5a3d22');
+      x.fillStyle = g; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y + 3); x.lineTo(w, y + 10); x.lineTo(0, y + 7); x.fill();
+      for (let i = 0; i < 10; i++) { x.strokeStyle = Math.random() < .5 ? 'rgba(60,38,18,.6)' : 'rgba(200,160,110,.5)'; x.beginPath(); const fx = Math.random()*w, fy = y + 1 + Math.random()*6; x.moveTo(fx, fy); x.lineTo(fx + 4 + Math.random()*6, fy + 1); x.stroke(); }
+    }
+  });
+  COIR.wrapS = COIR.wrapT = THREE.RepeatWrapping; COIR.repeat.set(2, 4);
+  C(11.0, 0, 4.65, 0.27, H, M('#ffffff', {map:COIR, roughness:1}));                              // rope-wrapped pipe, about 6" thick
+  for (const y of [0, H - 0.12]) C(11.0, y, 4.65, 0.32, 0.12, '#6b4a2b');                         // rope collars top and bottom
+  col(10.7, 4.35, 11.3, 4.95);
   // wall shelves climbing towards the house, each 1'5" wide on steel brackets
-  for (const [x, y] of [[9.8, 3.45], [8.75, 4.7], [7.65, 5.9]]) {                                // last step level with the house floor
+  for (const [x, y] of [[9.8, 1.2], [8.75, 2.45], [7.65, 3.65]]) {                               // lowered: first step an easy jump from the floor or the pipe, last step level with the house floor
     B(x, y, wz - 0.47, 1.4, 0.1, 0.95, PLY); B(x, y + 0.1, wz - 0.47, 1.2, 0.03, 0.8, FAB('#8c6a4a', 'velour_velvet'));
     for (const dx of [-0.5, 0.5]) B(x + dx, y - 0.35, wz - 0.04, 0.05, 0.35, 0.05, '#2e2a26');
   }
   // cat house high on the wall; its entrance is in the side facing the shelves, level with the top step,
   // so the cat walks straight off the last shelf into the house. A small round window in the front to peek out.
-  const hx = 5.9, hy = 5.9, hw = 2.1, hh = 1.45, hd = 1.4, hz = wz - hd/2, sx = hx + hw/2 - 0.05;
+  const hx = 5.9, hy = 3.65, hw = 2.1, hh = 1.45, hd = 1.4, hz = wz - hd/2, sx = hx + hw/2 - 0.05;
   B(hx, hy, hz, hw, 0.1, hd, PLY); B(hx, hy + hh - 0.1, hz, hw + 0.15, 0.12, hd + 0.1, PLY);           // floor, roof
   B(hx - hw/2 + 0.05, hy, hz, 0.1, hh, hd, PLY);                                                      // closed side by the glass
   const ow = 0.75, oh = 0.85;                                                                          // entrance 9" x 10"
@@ -1249,7 +1261,7 @@ fan(6.75, 10.7);
     B(0, 0.55, d/2 - 0.005, 0.75, 0.6, 0.03, M('#5a6470', {transparent:true, opacity:.55, roughness:.1}), g);
     B(0, 0, d/2 + 0.6, w + 0.3, 0.02, 1.0, FAB('#8a9a8c'), g);                                     // litter mat
   });
-  for (const [x, c] of [[9.5, '#c4886a'], [10.0, '#6f8ea8']]) { C(x, 0, 4.95, 0.28, 0.2, M(c, {roughness:.3})); C(x, 0.18, 4.95, 0.22, 0.03, '#efe9dd'); }   // food and water bowls
+  for (const [x, c] of [[9.5, '#c4886a'], [10.0, '#6f8ea8']]) { C(x, 0, 4.0, 0.28, 0.2, M(c, {roughness:.3})); C(x, 0.18, 4.0, 0.22, 0.03, '#efe9dd'); }   // food and water bowls
 }
 
 /* ---------- cat flap at the bottom centre of the master bedroom door (about 8.5" x 9.5" frame, 6" x 7" flap) ---------- */
