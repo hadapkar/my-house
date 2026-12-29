@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v10</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v11</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 10 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 11 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1230,9 +1230,9 @@ fan(6.75, 10.7);
     }
   });
   COIR.wrapS = COIR.wrapT = THREE.RepeatWrapping; COIR.repeat.set(2, 4);
-  C(11.0, 0, 4.65, 0.27, H, M('#ffffff', {map:COIR, roughness:1}));                              // rope-wrapped pipe, about 6" thick
-  for (const y of [0, H - 0.12]) C(11.0, y, 4.65, 0.32, 0.12, '#6b4a2b');                         // rope collars top and bottom
-  col(10.7, 4.35, 11.3, 4.95);
+  C(11.0, 0, 5.02, 0.27, H, M('#ffffff', {map:COIR, roughness:1}));                              // rope-wrapped pipe, about 6" thick
+  for (const y of [0, H - 0.12]) C(11.0, y, 5.02, 0.32, 0.12, '#6b4a2b');                         // rope collars top and bottom
+  col(10.7, 4.72, 11.3, 5.35);                                                                   // pipe sits about 1" off the wall
   // wall shelves climbing towards the house, each 1'5" wide on steel brackets
   for (const [x, y] of [[9.8, 1.2], [8.75, 2.45], [7.65, 3.65]]) {                               // lowered: first step an easy jump from the floor or the pipe, last step level with the house floor
     B(x, y, wz - 0.47, 1.4, 0.1, 0.95, PLY); B(x, y + 0.1, wz - 0.47, 1.2, 0.03, 0.8, FAB('#8c6a4a', 'velour_velvet'));
