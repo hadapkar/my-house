@@ -826,7 +826,7 @@ const hemi = new THREE.HemisphereLight('#dfe9f5', '#8a7a66', 0.5); scene.add(hem
 const sun = new THREE.DirectionalLight('#fff2dc', 1.5);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left:-32, right:32, top:32, bottom:-32, near:1, far:200});
-sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06;
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = matchMedia('(pointer:coarse)').matches ? 0.12 : 0.06;   // a little more on phones
 sun.target.position.set(17, 0, 17); scene.add(sun, sun.target);
 
 /* ---------- living (sofa where the dining was, two fans) ---------- */
@@ -1609,7 +1609,9 @@ function buildFX() {
   const glass = []; scene.traverse(n => { if (n.isMesh && n.material === GLASS) glass.push(n); });
   const over = ssao.renderOverride.bind(ssao);
   ssao.renderOverride = (...args) => { glass.forEach(g => g.visible = false); over(...args); glass.forEach(g => g.visible = true); };
-  composer.addPass(ssao);
+  // phone GPUs stripe and shimmer with screen-space AO, so phones skip it (add ?ao=1 to the link to force it on)
+  const AO = new URLSearchParams(location.search).get('ao'), useAO = AO === '1' || (AO !== '0' && !TOUCH);
+  if (useAO) composer.addPass(ssao); else composer.addPass(new THREE.RenderPass(scene, camera));
   composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 0.35, 0.5, 0.88));
   composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
   fxaa = new THREE.ShaderPass(THREE.FXAAShader); composer.addPass(fxaa);
