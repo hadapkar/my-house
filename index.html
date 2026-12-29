@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v11</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v12</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 11 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 12 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1166,13 +1166,11 @@ function basin(g, w, d) { B(0,0,0,w,2.6,d,'#7d6450',g); B(0,2.6,0,w,0.14,d,'#f4f
 item(18.6, 14.5, Math.PI, 1.4, 2.2, wc);
 item(15.55, 14.7, -Math.PI/2, 1.6, 0.85, basin);           // wash basin in the passage
 painting(15.94, 4.9, 14.7, 1.5, 2.0, '-x', null);
-B(20.0, 0, 12.9, 0.05, 7, 3.4, GLASS, scene, false); col(19.95, 11.2, 20.05, 14.6);
 B(21.2, 0.01, 13.45, 2.3, 0.03, 4.6, '#9c958a', scene, false);
 C(22.0, 6.8, 13.4, 0.3, 0.06, M('#c9c9c9', {metalness:.8, roughness:.3}));
 item(27.0, 3.4, Math.PI, 1.4, 2.2, wc);
 item(23.9, 3.72, Math.PI, 1.6, 1.5, basin);
 painting(23.9, 4.9, 4.44, 1.5, 2.0, '-z', null);
-B(30.0, 0, 1.6, 0.05, 7, 2.8, GLASS, scene, false); col(29.95, 0.2, 30.05, 3.0);
 B(31.2, 0.01, 2.35, 2.3, 0.03, 4.4, '#9c958a', scene, false);
 C(32.1, 6.8, 2.2, 0.3, 0.06, M('#c9c9c9', {metalness:.8, roughness:.3}));
 
