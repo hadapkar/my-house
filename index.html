@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v7</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v8</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 7 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 8 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -194,7 +194,7 @@ renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-const camera = new THREE.PerspectiveCamera(72, 1, 0.25, 220);   // tighter near/far keeps depth precise on phone GPUs (no striping)
+const camera = new THREE.PerspectiveCamera(72, 1, 0.3, 900);   // tighter near/far keeps depth precise on phone GPUs (no striping)
 camera.rotation.order = 'YXZ';
 
 const cache = {};
@@ -455,8 +455,6 @@ for (const [x1,z1,x2,z2] of [[0.25,10.4,1.5,15.8],[0.25,15.8,1.5,20.6]]) {
   f.rotation.x = -Math.PI/2; f.position.set(x1 + w/2, 0.01, z1 + d/2); f.receiveShadow = true; scene.add(f);
   B(x1 + w/2, -0.6, z1 + d/2, w, 0.6, d, '#9b948a'); ceilings.push(B(x1 + w/2, H, z1 + d/2, w, 0.4, d, M('#f7f5f0', {roughness:1})));
 }
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M('#7f8c78', {roughness:1}));
-ground.rotation.x = -Math.PI/2; ground.position.set(17, -0.65, 17); ground.receiveShadow = true; scene.add(ground);
 
 /* ---------- walls ---------- */
 const side = k => k[0] === '#' ? M(k, {roughness:.9}) : tileWall(k) ? (paintMat[k].roughness = 0.35, paintMat[k]) : paintMat[k];
@@ -1411,15 +1409,59 @@ new THREE.RGBELoader().setDataType(THREE.UnsignedByteType).load('assets/hdri/sky
   const pm = new THREE.PMREMGenerator(renderer); envMap = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose();
   scene.environment = envMap; if (time === 'day') scene.background = envMap; applyEnv();
 });
-{ // distant apartment towers outside the windows; their windows light up at night
-  const r = rng(42), facade = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#d8d0c4'; x.fillRect(0, 0, w, h); x.fillStyle = '#4f6273'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) x.fillRect(8 + i*30, 8 + j*30, 18, 20); });
+{ // 14th-floor view: ground about 135 ft below, every building lower than this 16-storey tower, a road running left to right
+  // in front of the balconies (they all face -x), and the dry balcony looks into a closed duct shaft
+  const GY = -135, r = rng(42);
+  const facade = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#d8d0c4'; x.fillRect(0, 0, w, h); x.fillStyle = '#4f6273'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) x.fillRect(8 + i*30, 8 + j*30, 18, 20); });
   const lit = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { if (r() < 0.45) { x.fillStyle = r() < .5 ? '#ffd9a0' : '#fff1d6'; x.fillRect(8 + i*30, 8 + j*30, 18, 20); } } });
-  facade.repeat.set(1/12, 1/12); lit.repeat.set(1/12, 1/12); lit.encoding = THREE.sRGBEncoding;
-  for (let i = 0; i < 26; i++) {
-    const a = i/26*Math.PI*2 + r()*0.15, d = 150 + r()*90, w = 30 + r()*30, h = 60 + r()*120;
-    const m = new THREE.MeshStandardMaterial({color:['#ffffff','#efe6da','#e4e8ec'][i%3], map:facade, emissive:'#ffd59a', emissiveMap:lit, emissiveIntensity:0, roughness:0.9});
-    cityMats.push(m); B(17 + Math.cos(a)*d, -0.65, 17 + Math.sin(a)*d, w, h, w*0.8, m, scene, false);
+  facade.wrapS = facade.wrapT = lit.wrapS = lit.wrapT = THREE.RepeatWrapping; facade.repeat.set(1/12, 1/12); lit.repeat.set(1/12, 1/12); lit.encoding = THREE.sRGBEncoding;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), M('#56633f', {roughness:1, envMapIntensity:0.2}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = GY; scene.add(ground);
+  // the road: 4 lanes with a median, footpaths and street lights, running along z in front of the balconies
+  const RX = -95, ROAD = M('#3b3d40', {roughness:.95}), PATH = M('#b9b2a6', {roughness:1}), LINE = M('#f2f0e8', {roughness:.8});
+  B(RX, GY + 0.05, 17, 44, 0.1, 4000, ROAD, scene, false);
+  B(RX, GY + 0.1, 17, 3, 0.6, 4000, M('#6f8a55', {roughness:1}), scene, false);                         // green median
+  for (const sx of [-1, 1]) {
+    B(RX + sx*25, GY + 0.1, 17, 6, 0.5, 4000, PATH, scene, false);                                     // footpaths
+    B(RX + sx*11.5, GY + 0.16, 17, 0.4, 0.02, 4000, LINE, scene, false);                               // lane lines (solid, readable from up high)
   }
+  for (let z = -900; z <= 900; z += 60) for (const sx of [-1, 1]) {
+    B(RX + sx*22.5, GY, z, 0.5, 18, 0.5, '#5a5e62', scene, false);                                       // street light pole
+    const lm = new THREE.MeshStandardMaterial({color:'#fff4d6', emissive:'#ffcf86', emissiveIntensity:0, roughness:.5});
+    cityMats.push(lm); B(RX + sx*20.5, GY + 17.6, z, 4, 0.5, 1.2, lm, scene, false);
+    S(RX + sx*28, GY + 9, z + 30, 6 + r()*2, M(r() < .5 ? '#4f7f45' : '#5f8f4f', {roughness:.95}));      // roadside trees
+  }
+  for (let i = 0; i < 24; i++) {                                                                         // a few cars on the road
+    const z = -600 + r()*1200, lane = [-17, -6, 6, 17][i % 4];
+    B(RX + lane, GY + 0.1, z, 6, 5, 14, ['#c9372c','#f2f2f2','#2f4f7f','#1d1d1d','#9aa3ab'][i % 5], scene, false);
+  }
+  // our own tower below the flat, so looking down from a balcony shows the building face dropping to the ground
+  const OWN = new THREE.MeshStandardMaterial({color:'#ece6da', map:facade, roughness:.9});
+  for (const [x0, z0, x1, z1] of [[0, 0, 22.5, 33.4], [22.5, 15.8, 32.5, 33.4], [22.5, 0, 32.5, 4.7], [32.5, -6, 42.4, 40]])
+    B((x0+x1)/2, GY, (z0+z1)/2, x1-x0, -GY - 0.35, z1-z0, OWN, scene, false);
+  // surrounding buildings: all shorter than this 16-storey tower (3 to 14 storeys), none blocking the road
+  for (let i = 0; i < 70; i++) {
+    let a = r()*Math.PI*2, d = 160 + r()*470;
+    const x = 17 + Math.cos(a)*d, z = 17 + Math.sin(a)*d;
+    if (Math.abs(x - RX) < 60) continue;                                                                 // keep the road corridor clear
+    const floors = 3 + Math.floor(r()*12), h = floors*10, w = 30 + r()*45;
+    const m = new THREE.MeshStandardMaterial({color:['#ffffff','#efe6da','#e4e8ec','#e9dccb'][i%4], map:facade, emissive:'#ffd59a', emissiveMap:lit, emissiveIntensity:0, roughness:0.9});
+    cityMats.push(m); B(x, GY, z, w, h, w*0.8, m, scene, false);
+    B(x, GY + h, z, w + 0.5, 1.2, w*0.8 + 0.5, '#9a9488', scene, false);                                  // roof parapet
+  }
+}
+{ // duct shaft beside the dry balcony (about 3.35 x 3.00 m): walls run from the ground to above the roof and it is capped,
+  // so from the dry balcony you only see the shaft walls and services, no sky
+  const DW = M('#bfb8ab', {roughness:1}), x0 = 22.5 + T/2, x1 = 32.5 - T/2, z0 = 4.7 + T/2, z1 = 15.8 - T/2, top = 30, GY = -135;
+  for (const [y0, y1] of [[GY, -0.3], [H, top]]) {
+    const h = y1 - y0;
+    B(x0 + 0.15, y0, (z0+z1)/2, 0.3, h, z1-z0, DW, scene, false); B(x1 - 0.15, y0, (z0+z1)/2, 0.3, h, z1-z0, DW, scene, false);
+    B((x0+x1)/2, y0, z0 + 0.15, x1-x0, h, 0.3, DW, scene, false);
+    B((x0+x1)/2, y0, 15.8, x1-x0 + T, h, T, DW, scene, false);                                           // floors above / below the dry balcony
+  }
+  B((x0+x1)/2, top, (z0+z1)/2, x1-x0 + 0.6, 0.6, z1-z0 + 0.6, M('#55524d', {roughness:1}), scene, false); // cap over the shaft
+  for (const [px, pz, r2, c] of [[x0 + 0.5, z0 + 0.6, 0.2, '#e9e6df'], [x0 + 1.2, z0 + 0.6, 0.15, '#e9e6df'], [x1 - 0.6, z0 + 0.6, 0.25, '#d8d3c8'], [x1 - 0.6, z0 + 1.6, 0.12, '#7a7f84']])
+    C(px, GY, pz, r2, top - GY, c, scene);                                                                // drain and water pipes down the shaft
 }
 { // living room ceiling cove with a warm hidden strip light
   const cove = new THREE.MeshStandardMaterial({color:'#fff7e6', emissive:'#ffcf8f', emissiveIntensity:0, roughness:1});
@@ -1452,6 +1494,7 @@ function applyLights() {
 function setTime(t) {
   time = t; const c = TIMES[t];
   scene.background = t === 'day' && envMap ? envMap : new THREE.Color(c.sky);
+  scene.fog = new THREE.Fog(t === 'day' ? '#c9dbe8' : c.sky, 320, 880);             // distant city fades into the sky haze
   applyEnv();
   sun.intensity = c.sun; sun.color.set(c.sunC); sun.position.set(17 + c.pos[0], c.pos[1], 17 + c.pos[2]);
   hemi.intensity = c.hemi; hemi.color.set(t === 'night' ? '#5a6a90' : '#dfe9f5');
