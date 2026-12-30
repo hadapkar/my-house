@@ -155,7 +155,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v27</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v28</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -181,7 +181,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 27 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 28 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1532,7 +1532,16 @@ fan(7.14, 10.7);
     B(0, 0.55, d/2 - 0.005, 0.75, 0.6, 0.03, M('#5a6470', {transparent:true, opacity:.55, roughness:.1}), g);
     B(0, 0, d/2 + 0.6, w + 0.3, 0.02, 1.0, FAB('#8a9a8c'), g);                                     // litter mat
   });
-  for (const [x, c] of [[9.5, '#c4886a'], [10.0, '#6f8ea8']]) { C(x, 0, 4.0, 0.28, 0.2, M(c, {roughness:.3})); C(x, 0.18, 4.0, 0.22, 0.03, '#efe9dd'); }   // food and water bowls
+  C(9.7, 0, 4.0, 0.28, 0.2, M('#c4886a', {roughness:.3})); C(9.7, 0.18, 4.0, 0.22, 0.03, '#efe9dd');                     // food bowl
+  // electric water fountain (typical 2-2.5 L, about 7½" across x 6" tall), on the opposite wall from the food and
+  // the litter box (cats drink more when water is away from both), right beside its low 6A socket
+  { const fx = 6.3, fz = 0.75, WH = M('#f2f1ee', {roughness:.25}), WAT = M('#8fc6e0', {roughness:.02, transparent:true, opacity:.6});
+    B(fx, 0, fz, 1.1, 0.015, 0.8, M('#9aa7a0', {roughness:.9}));                                     // silicone mat
+    C(fx, 0.015, fz, 0.31, 0.32, WH); C(fx, 0.33, fz, 0.29, 0.03, WAT);                               // base and water surface
+    C(fx, 0.33, fz, 0.13, 0.12, WH); C(fx, 0.45, fz, 0.16, 0.02, WAT);                                // raised flower top with a thin sheet of water
+    C(fx, 0.46, fz, 0.025, 0.06, WAT);                                                                // the small bubbling spout
+    B(fx - 0.25, 0.02, fz - 0.25, 0.012, 0.012, 0.55, '#d9d8d4');                                     // low-voltage cable to the socket
+    col(fx - 0.35, fz - 0.35, fx + 0.35, fz + 0.35); }
 }
 
 /* ---------- cat flap at the bottom centre of the master bedroom door (about 8.5" x 9.5" frame, 6" x 7" flap) ---------- */
@@ -2091,7 +2100,7 @@ const ELEC = [], ELEC_FX = new THREE.Group(); ELEC_FX.visible = false; scene.add
     ['b3','x',22.275,6.1,7.6,-1,'acx','AC indoor: interconnect cable only','Daikin is powered at the outdoor unit. Pipe sleeve 65 mm + cable + drain through this wall into the duct'],
     ['dry','z',16.025,25.4,2.4,1,'ac','Daikin AC power 20A (IP55) + isolator','On the parapet, beside the outdoor unit; own 20A MCB, 4 sq mm wire'],
     ['balS','z',0.225,11.3,3.4,1,'s16','Dressing: 16A + 6A + USB','Hair dryer / straightener, mirror LED switch'],
-    ['balS','z',0.225,5.6,1.0,1,'s6','6A low socket','Cat water fountain / heater'],
+    ['balS','z',0.225,5.6,1.0,1,'s6','6A low socket','Cat water fountain, right beside it (its adapter plugs in here)'],
   ];
   const ft = y => { const i = Math.round(y*12); return `${Math.floor(i/12)}'${i%12}"`; };
   const plate = (a, f, u, y, n, w, h, d, m) => a === 'x' ? B(f + n*d/2, y - h/2, u, d, h, w, m) : B(u, y - h/2, f + n*d/2, w, h, d, m);
