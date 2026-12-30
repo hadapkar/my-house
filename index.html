@@ -107,7 +107,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v17</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v18</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -128,7 +128,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 17 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 18 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -815,9 +815,10 @@ function fan(x, z, s = 1) {
 }
 
 // loft cabinet up to the ceiling; face is the side with the doors
+const LOFTS = [];
 function loft(x1, z1, x2, z2, y0, face, color, n, top = H - 0.08, hg) {
   const w = x2-x1, d = z2-z1, h = top - y0, cx = (x1+x2)/2, cz = (z1+z2)/2;
-  B(cx, y0, cz, w, h, d, color);
+  LOFTS.push({body: B(cx, y0, cz, w, h, d, color), face, r: [x1, z1, x2, z2], y0});
   const along = face[1] === 'x' ? d : w, fx = face === '+x' ? x2 : face === '-x' ? x1 : 0, fz = face === '+z' ? z2 : face === '-z' ? z1 : 0;
   const ax = face[1], dir = face[0] === '+' ? 1 : -1, c = ax === 'x' ? fx : fz, u0 = ax === 'x' ? cz - along/2 : cx - along/2, dw = along/n, mat = M(color);
   for (let i = 0; i < n; i++)
@@ -1250,7 +1251,7 @@ item(23.775, 17.2, Math.PI/2, 2.4, 2.1, (g,w,d) => {          // back to the wal
   const CHR2 = M('#c9c9c9', {metalness:.8, roughness:.3});
   C(32.15, 2.97, 17.9, 0.05, 0.9, CHR2); B(31.9, 3.82, 17.9, 0.5, 0.05, 0.05, CHR2);
   col(x1, z1, x2, z2); }
-loft(22.725, 16.0, 26.2, 19.775, 7.75, '+x', '#e4ddd0', 2);                         // loft over the washer side
+loft(22.725, 16.0, 24.85, 19.775, 7.75, '+x', '#e4ddd0', 2);                         // loft over the washer side
 for (const z of [16.9, 17.9, 18.9]) { const r = C(30.3, 8.2, z, 0.03, 3.9, '#bdbdbd'); r.rotation.z = Math.PI/2; r.position.y = 8.2; }
 [['#c4886a',28.85,16.9],['#4a5a7c',30.0,17.9],['#e9e3d6',31.1,16.9],['#7b927d',31.6,18.9]].forEach(([c,x,z]) => B(x, 6.2, z, 1.1, 2.0, 0.04, M(c, {roughness:1, side:THREE.DoubleSide})));
 
@@ -1329,9 +1330,9 @@ geyser(21.25, 15.575, 0.5, 1.38, 6.6);   // common toilet, shower end, on the li
 item(6.65, 22.525, Math.PI, 4.7, 6.5,     // 6 ft x 4.5 ft mattress
  (g,w,d) => bed(g, w, d, {frame:'#6f4e37', head:M('#3f5f7d',{roughness:1}), duvet:'#f3f1ec', throw:'#5f7f9e'}));
 item(3.45, 25.0, Math.PI, 1.5, 1.4, nightstand); item(9.95, 25.0, Math.PI, 1.5, 1.4, nightstand);
-item(1.375, 18.2, Math.PI/2, 4.4, 1.8, (g,w,d) => wardrobe(g, w, d, '#e8e1d5', 3));
-loft(0.475, 16.0, 2.275, 20.4, 7.45, '+x', '#e8e1d5', 3);
-loft(1.725, 20.6, 3.3, 25.775, 7.95, '+x', '#e8e1d5', 4);                            // loft above the standout door
+item(1.375, 18.2, Math.PI/2, 4.4, 1.8, (g,w,d) => wardrobe(g, w, d, '#e8e1d5', 3)).scale.y = 7.95/7.3;   // 8 ft tall: top lines up with the door head, one loft line
+loft(0.475, 16.0, 2.275, 20.4, 7.95, '+x', '#e8e1d5', 3);                         // sits right on the wardrobe, same front line
+loft(1.725, 20.4, 2.275, 25.775, 7.95, '+x', '#e8e1d5', 4);                          // bridge loft above the standout door, flush with the wardrobe front
 B(7.2, 0, 21.0, 6.5, 0.03, 4.5, M('#cfd8de', {roughness:1}), scene, false);
 painting(6.65, 6.0, 25.74, 4.0, 1.8, '-z', natureTex('sunrise'));
 fan(7.14, 20.9);
@@ -1340,9 +1341,9 @@ fan(7.14, 20.9);
 item(10.175, 9.075, 0, 3.2, 6.5,   // single bed 6 ft x 3 ft: in the corner, head on the balcony wall, long side on the master-bedroom wall
  (g,w,d) => bed(g, w, d, {frame:'#b08a64', head:M('#e8b896',{roughness:1}), duvet:'#fbf6ef', throw:'#d9895f', single:true}));
 item(7.85, 6.4, 0, 1.4, 1.3, nightstand);
-item(1.375, 13.1, Math.PI/2, 5.0, 1.8, (g,w,d) => wardrobe(g, w, d, '#f4efe6', 2));
-loft(0.475, 10.6, 2.275, 15.6, 7.45, '+x', '#f4efe6', 3, H - 0.08, [1, 1, 1]);   // hinges away from the corner
-loft(1.725, 5.825, 3.3, 10.4, 7.95, '+x', '#f4efe6', 4);                             // loft above the standout door
+item(1.375, 13.1, Math.PI/2, 5.0, 1.8, (g,w,d) => wardrobe(g, w, d, '#f4efe6', 2)).scale.y = 7.95/7.3;   // 8 ft tall: top lines up with the door head, one loft line
+loft(0.475, 10.6, 2.275, 15.6, 7.95, '+x', '#f4efe6', 3, H - 0.08, [1, 1, 1]);   // sits right on the wardrobe; hinges away from the corner
+loft(1.725, 5.825, 2.275, 10.6, 7.95, '+x', '#f4efe6', 4);                           // bridge loft above the standout door, flush with the wardrobe front
 // study desk on the balcony-side wall, beside the bedside table
 const deskG = item(4.5, 6.725, 0, 3.8, 1.8, (g,w,d) => { B(0,2.4,0,w,0.12,d,'#e9e2d6',g); B(-w/2+0.08,0,0,0.12,2.4,d,'#e9e2d6',g); B(w/2-0.7,0,0,1.3,2.4,d-0.05,'#e9e2d6',g); B(-0.4,2.52,-0.2,1.4,0.9,0.08,'#1d1d1d',g); B(-0.4,2.52,0.3,1.2,0.04,0.45,'#d0d0cc',g); });
 swapModel(deskG, 'desklamp', {keep:true, h:1.6, w:1, d:1, x:1.15, y:2.52, z:-0.35});
@@ -1446,7 +1447,7 @@ fan(7.14, 10.7);
   (roomLights.balS = roomLights.balS || {on:true, list:[]}).list.push({L:null, m:bm});
   const VL = new THREE.PointLight('#ffdcae', 0, 7, 1.5); VL.position.set(10.9, 4.8, z0 + 1.2); scene.add(VL); roomLights.balS.list.push({L:VL, m:bm});
   // upper cabinet over the mirror, up to the ceiling
-  loft(9.6, z0, 12.225, z0 + 1.1, 6.85, '+z', CL, 2, TOP, [1, 1]);           // hinges away from the tall tower, so the first door clears it
+  loft(9.6, z0, 12.225, z0 + D, 6.85, '+z', CL, 2, TOP, [1, 1]);           // hinges away from the tall tower, so the first door clears it
   col(8.3, z0, 12.225, z0 + D);
   // padded stool tucked in front
   C(10.4, 0, 1.9, 0.06, 1.25, '#c9a96e'); C(10.4, 0, 1.9, 0.42, 0.04, M('#c9a96e', {metalness:.7, roughness:.3}));
