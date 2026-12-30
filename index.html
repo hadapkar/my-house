@@ -37,6 +37,41 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 .seg button:last-child{border-radius:0 10px 10px 0}
 #paint{right:12px;top:76px;padding:12px 14px;width:250px}
 #paint h2{margin:0 0 8px;font-size:14px}
+#elec{right:12px;top:76px;padding:10px 12px;width:300px;max-height:calc(100vh - 300px);overflow:auto;display:none;font-size:12.5px;line-height:1.35}
+#elec.open{display:block}
+#elec h2{margin:0 0 6px;font-size:14px}
+#elec .lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px;color:var(--mute)}
+#elec .lg i,#elec li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+#elec ul{list-style:none;margin:0 0 8px;padding:0}
+#elec li{padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}
+#elec li b{font-weight:600}
+#elec li span{display:block;color:var(--mute);font-size:11.5px}
+#elec details{margin-top:6px}
+#elec summary{cursor:pointer;color:var(--acc);font-weight:600}
+#elec table{border-collapse:collapse;width:100%;margin-top:4px;font-size:11.5px}
+#elec td{padding:3px 4px;border-top:1px solid rgba(255,255,255,.08);vertical-align:top}
+#elabels div{position:fixed;transform:translate(-50%,-120%);pointer-events:none;background:rgba(22,20,18,.82);border-left:3px solid #fff;border-radius:5px;padding:2px 6px;font-size:11px;line-height:1.25;white-space:nowrap;color:#fff;z-index:2}
+#elabels div b{font-size:11.5px}
+#plan2d{position:fixed;inset:0;z-index:20;background:#f6f3ee;color:#222;overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+#plan2d.open{display:block}
+#plan2d .ph{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:#2a2622;color:#fff}
+#plan2d .ph b{margin-right:auto;font-size:15px}
+#plan2d .ph button{min-height:36px;padding:0 12px;border-radius:10px;border:0;background:#4a433c;color:#fff;font:inherit;font-size:13px}
+#plan2d .ph .seg button.on{background:var(--acc);color:#1b1916}
+#plan2d .ph .seg button{border-radius:0}#plan2d .ph .seg button:first-child{border-radius:10px 0 0 10px}#plan2d .ph .seg button:last-child{border-radius:0 10px 10px 0}
+#plan2d .pb{padding:14px;max-width:1200px;margin:0 auto;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#plan2d h3{margin:22px 0 8px;font-size:17px}#plan2d h4{margin:16px 0 4px;font-size:15px}
+#plan2d p{margin:4px 0 8px;font-size:13px;line-height:1.45}#plan2d .sm{color:#555;font-size:12px}
+#plan2d .warn{background:#fff3cd;border:1px solid #e8c766;border-radius:8px;padding:8px 10px}
+#plan2d section{background:#fff;border-radius:10px;padding:8px 10px 12px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow-x:auto}
+#plan2d table{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px;margin:6px 0 10px}
+#plan2d th,#plan2d td{border:1px solid #ddd;padding:5px 6px;text-align:left;vertical-align:top}
+#plan2d th{background:#efe9df}
+#plan2d svg{width:100%;height:auto;display:block}
+#plan2d .pw{overflow-x:auto;background:#fff;border-radius:10px}
+#plan2d .mob{display:none}
+@media (max-width:760px){#plan2d table{display:block;overflow-x:auto}#plan2d section svg{min-width:680px}#plan2d .pw svg{min-width:760px}#plan2d .mob{display:block}}
+@media print{body>*:not(#plan2d){display:none!important}#plan2d{position:static;display:block!important;overflow:visible;background:#fff}#plan2d .ph{display:none}#plan2d section{break-inside:avoid;box-shadow:none;border:1px solid #ccc}}
 #paint .lbl{font-size:13px;color:var(--mute);margin:6px 0 4px}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .sw button{min-height:30px;padding:0;border-radius:8px;border:2px solid transparent}
@@ -57,6 +92,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 .credit{font-size:12px!important}
 @media (min-width:1100px){#help{display:block;bottom:auto;top:12px}}
 @media (max-width:760px){
+ #elec{top:auto;bottom:calc(140px + env(safe-area-inset-bottom));right:8px;left:8px;width:auto;max-height:42vh;z-index:5}
  #paint{display:none;top:auto;bottom:212px;right:12px}
  #paint.open{display:block}
  #paintBtn{display:inline-block}
@@ -107,7 +143,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v19</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v20</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -119,16 +155,21 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <button id="hqBtn" class="on x">HD on</button>
   <button id="shBtn" class="on x">Shadows on</button>
   <button id="paintBtn" class="x">Paint</button>
+  <button id="elecBtn">Electrical</button>
+  <button id="planBtn">2D Plan</button>
   <button id="fsBtn" class="x">Full screen</button>
   <button id="gotoBtn" style="display:none">Rooms</button>
   <button id="menuBtn" aria-label="More controls">☰</button>
 </div>
 <aside id="paint" class="panel"><h2>Wall paint · <span id="pRoom"></span></h2><div id="pRows"></div></aside>
 <nav id="goto" class="panel"></nav>
+<aside id="elec" class="panel"></aside>
+<div id="elabels"></div>
+<div id="plan2d"></div>
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 19 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 20 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -563,7 +604,7 @@ function wall(x1, z1, x2, z2, a, b, ops = []) {
         lin(o.s + F/2, 0, F, head); lin(o.e - F/2, 0, F, head); lin((o.s + o.e)/2, head - F, o.e - o.s, F);
         if (tileWall(a) || tileWall(b)) hor ? B((o.s + o.e)/2, 0, c, o.e - o.s - 2*F, 0.07, T + 0.12, MARBLE_SILL) : B(c, 0, (o.s + o.e)/2, T + 0.12, 0.07, o.e - o.s - 2*F, MARBLE_SILL); }   // raised marble threshold
       if (o.leaf || (o.t === 'main' && o.open)) {   // switch board only inside your own flat
-        const dir = o.leaf ? o.leaf.d : -1, lu = o.leaf ? (o.leaf.h === 's' ? o.e + 0.6 : o.s - 0.6) : o.s - 0.6, f = c + dir*(T/2 + 0.02);
+        const dir = (o.leaf ? o.leaf.d : -1)*(o.swOut ? -1 : 1), lu = o.swOut ?? (o.leaf ? (o.leaf.h === 's' ? o.e + 0.6 : o.s - 0.6) : o.s - 0.6), f = c + dir*(T/2 + 0.02);   // toilet switches sit OUTSIDE the wet room
         hor ? B(lu, 3.9, f, 0.42, 0.42, 0.04, SWB) : B(f, 3.9, lu, 0.04, 0.42, 0.42, SWB);
         for (const k of [-0.09, 0.09]) hor ? B(lu + k, 4.02, f + dir*0.02, 0.13, 0.18, 0.03, SWK) : B(f + dir*0.02, 4.02, lu + k, 0.03, 0.18, 0.13, SWK);
       }
@@ -637,12 +678,12 @@ const W = [
   [22.5,15.8,22.5,20,'living','dry'],
   // passage is 4'2" wide; common toilet is 6'1" wide
   [15.1,15.8,16.2,15.8,'passage','living'], [16.2,15.8,22.5,15.8,'t1','living'],
-  [16.2,11.1,16.2,15.8,'passage','t1',[{t:'door',s:11.4,e:13.6,leaf:{h:'s',d:1}}]],
+  [16.2,11.1,16.2,15.8,'passage','t1',[{t:'door',s:11.4,e:13.6,leaf:{h:'s',d:1},swOut:14.3}]],
   [12,11.1,16.2,11.1,'b3','passage',[{t:'door',s:12.3,e:14.9,leaf:{h:'s',d:-1}}]],
   [16.2,11.1,22.5,11.1,'b3','t1'],
   [22.5,11.1,22.5,15.8,'t1','ext',[{t:'window',s:11.4,e:12.9,sill:5.5,head:7.2}]],
   [22.5,4.7,22.5,11.1,'b3','ext'],
-  [22.5,0,22.5,4.7,'b3','t2',[{t:'door',s:0.35,e:2.55,leaf:{h:'s',d:1}}]],
+  [22.5,0,22.5,4.7,'b3','t2',[{t:'door',s:0.35,e:2.55,leaf:{h:'s',d:1},swOut:3.45}]],
   [22.5,4.7,32.5,4.7,'t2','ext',[{t:'window',s:26.7,e:28.6,sill:5.5,head:7.2}]],
   [32.5,0,32.5,4.7,'t2','entry'],
   [12,0,22.5,0,'ext','b3accent'], [22.5,0,32.5,0,'ext','t2'],
@@ -1909,6 +1950,288 @@ map.addEventListener('click', e => {
   if (!blocked(x, z)) { pos.x = x; pos.z = z; setMode('walk'); } else goTo(R.k);
 });
 
+/* ---------- ELECTRICAL PLAN: every switch board, socket and appliance point, with height and rating.
+   Plates are always drawn (as they would be on site); the Electrical button adds coloured markers, labels and cable runs. ---------- */
+const ELEC = [], ELEC_FX = new THREE.Group(); ELEC_FX.visible = false; scene.add(ELEC_FX);
+{
+  const KC = {acx:'#e5484d', sw:'#3fbf7f', s6:'#f2b33d', s16:'#e5484d', usb:'#f2b33d', data:'#4c8dff', db:'#a66bff', ac:'#e5484d', ex:'#3fbf7f'};
+  const RED = M('#d8322f', {emissive:'#ff2a2a', emissiveIntensity:.6}), GREY = M('#c9c7c1', {roughness:.5}), DBM = M('#e9e8e4', {roughness:.4}), BLUE = M('#3a6fd8', {roughness:.5});
+  // p: [room, axis, f (wall face), u (along wall), y (centre), n (facing), kind, title, note, modules]
+  const P = [
+    // ---- lobby: main DB + lithium inverter next to the main door (short cables, dry, ventilated)
+    ['lobby','z',33.175,23.8,5.75,-1,'db','Main distribution board (DB)','12-way: RCCB 30 mA + MCBs per circuit, inverter changeover; top at 6\'6"'],
+    ['lobby','z',33.175,23.8,2.3,-1,'inv','Lithium wall-mount inverter 1100 VA','Wall-hung (no floor battery). Runs lights, fans, TV, router, fridge, RO'],
+    ['lobby','x',27.755,29.4,3.9,-1,'ex','Lobby board (existing)','Lobby light, foyer light, passage spots · 1 × 6A'],
+    ['lobby','x',22.725,29.6,1.0,1,'s6','6A socket','Vacuum charging (chime has its own socket beside it)'],
+    ['foyer','x',28.245,29.3,7.6,1,'data','Fibre entry + CCTV point','Conduit from the shaft into the DB; spare for an outdoor camera'],
+    // ---- living
+    ['living','x',22.275,29.4,3.9,-1,'sw','Living main board (6 module)','2 fans, cove LED, spots, profile light, 1 × 6A (above the single seat)',6],
+    ['living','z',33.175,17.25,5.1,-1,'s6','TV: 2 × 6A + HDMI box','Behind the TV, hidden; 25 mm conduit down to the console'],
+    ['living','z',33.175,19.9,1.6,-1,'s6','Console board: 4 × 6A + LAN','Set-top box, Sony HT + sub, router; just above the console top'],
+    ['living','z',33.175,14.9,1.6,-1,'data','Router + fibre (in console bay)','Airtel ONT/router; LAN to TV; add a mesh node if bedrooms are weak'],
+    ['living','z',16.025,14.6,1.0,1,'usb','6A + USB-C charger','Sofa end: phones, laptop, lamp'],
+    ['living','x',12.225,24.6,1.0,1,'s6','6A socket','Vacuum / laptop near the balcony door'],
+    ['living','x',12.225,26.0,3.9,1,'sw','Balcony light switch','Balcony light + outdoor socket',2],
+    ['balL','z',26.225,6.2,1.0,1,'s6','6A weatherproof socket (IP65)','Balcony: lamp, plants pump, cleaning'],
+    // ---- kitchen
+    ['kitchen','x',22.725,21.7,3.9,1,'sw','Kitchen board (6 module)','Light, profile, fan, under-cabinet LED, glass-cabinet LED',6],
+    ['kitchen','x',32.275,24.9,6.7,-1,'s6','Chimney 6A (hidden)','Inside the hood cabinet, above the 60 cm chimney'],
+    ['kitchen','x',32.275,21.85,5.3,-1,'s6','RO purifier 6A (hidden)','Inside the cabinet above the sink'],
+    ['kitchen','x',32.275,27.0,3.6,-1,'s16','16A + 6A counter board','Mixer-grinder, induction backup; 1 ft+ away from the hob'],
+    ['kitchen','z',28.175,25.55,3.4,-1,'s16','Microwave 16A','Behind the IFB 30BRC2 (convection needs 16A)'],
+    ['kitchen','z',28.175,28.7,3.6,-1,'s16','16A + 2 × 6A + USB','Kettle, toaster, phone on the open worktop'],
+    ['kitchen','z',28.175,24.0,4.6,-1,'s16','Fridge 16A','Behind the fridge, reach it by sliding the fridge out'],
+    ['kitchen','x',32.275,24.9,1.2,-1,'s16','Induction-ready 16A (hidden)','Inside the cabinet under the hob, for an induction hob later'],
+    // ---- dry balcony (IP-rated)
+    ['dry','z',19.775,23.45,3.5,-1,'s16','Washing machine 16A (IP55)','Cord reaches when the washer is rolled out 1\'9"'],
+    ['dry','z',19.775,23.45,5.0,-1,'s16','Dishwasher 16A (IP55)','Beside the stack, above the slab level'],
+    ['dry','z',19.775,29.5,3.9,-1,'sw','Dry balcony light switch','Light + 6A socket (iron / drier)',3],
+    // ---- passage + toilets
+    ['passage','x',15.975,15.62,3.9,-1,'sw','Passage light (2-way)','Second switch at the master door',2],
+    ['passage','x',15.975,14.4,5.0,-1,'usb','6A inside mirror cabinet','Trimmer, toothbrush charger, hidden'],
+    ['passage','x',15.955,14.3,3.9,-1,'ex','Common toilet: light + exhaust (moved outside)','Switches outside the wet room, next to the geyser switch'],
+    ['passage','x',15.955,13.95,4.0,-1,'ex','Geyser switch (existing)','Red indicator, 20A double-pole'],
+    ['t1','z',15.575,20.4,7.0,-1,'s16','Geyser connection 20A (IP55)','Beside the 10 L geyser, above the shower spray'],
+    ['b3','x',22.255,3.45,3.9,-1,'ex','Master toilet: light + exhaust (moved outside)','Next to the geyser switch, dry hands'],
+    ['b3','x',22.255,3.0,4.0,-1,'ex','Master geyser switch (existing)','Red indicator, 20A double-pole'],
+    ['t2','z',4.475,30.3,7.0,-1,'s16','Geyser connection 20A (IP55)','Beside the 15 L Crompton'],
+    // ---- bedroom 1
+    ['b1','x',11.775,19.3,3.9,-1,'ex','Bedroom 1 board (existing)','Light, fan, profile, 1 × 6A'],
+    ['b1','z',25.775,3.45,2.5,-1,'usb','Bedside: 6A + USB-C + 2-way light/fan','Switch off the room from bed'],
+    ['b1','z',25.775,9.95,2.5,-1,'usb','Bedside: 6A + USB-C + 2-way light/fan',''],
+    ['b1','z',16.025,6.9,7.4,1,'acx','Future AC: indoor cable + pipe sleeve','20A IP55 power goes at the outdoor unit spot outside, as for the Daikin'],
+    // ---- bedroom 2 / study
+    ['b2','x',11.775,12.3,3.9,-1,'ex','Bedroom 2 board (existing)','Light, fan, profile, 1 × 6A'],
+    ['b2','z',5.825,7.85,2.5,1,'usb','Bedside: 6A + USB-C + 2-way light',''],
+    ['b2','z',5.825,3.3,3.1,1,'usb','Desk: 2 × 6A + USB-C 65 W + LAN','Above the desk top, cables hidden'],
+    ['b2','z',15.575,5.8,3.6,-1,'usb','Adjustable desk: 2 × 6A + USB-C','At 3\'6" so the cable is slack when the desk rises'],
+    ['b2','z',15.575,4.6,7.4,-1,'acx','Future AC: indoor cable + pipe sleeve','20A IP55 power at the outdoor unit spot'],
+    // ---- master bedroom
+    ['b3','x',15.16,10.58,3.9,-1,'ex','Master board (existing)','Light, fan, profile, spots, wardrobe LED'],
+    ['b3','z',0.225,13.6,2.5,1,'usb','Left bedside: 6A + USB-C + 2-way','Light, fan, night lamp from bed'],
+    ['b3','z',0.225,19.925,2.5,1,'usb','Right bedside: 6A + USB-C + 2-way',''],
+    ['b3','z',0.225,16.9,4.5,1,'s6','Projector 6A + USB (behind headboard)','For the Arc 5 on the headboard tray'],
+    ['b3','x',22.275,6.1,7.6,-1,'acx','AC indoor: interconnect cable only','Daikin is powered at the outdoor unit. Pipe sleeve 65 mm + cable + drain through this wall into the duct'],
+    ['dry','z',16.025,25.4,2.4,1,'ac','Daikin AC power 20A (IP55) + isolator','On the parapet, beside the outdoor unit; own 20A MCB, 4 sq mm wire'],
+    ['balS','z',0.225,11.3,3.4,1,'s16','Dressing: 16A + 6A + USB','Hair dryer / straightener, mirror LED switch'],
+    ['balS','x',4.925,2.0,1.0,1,'s6','6A low socket','Cat water fountain / heater'],
+  ];
+  const ft = y => { const i = Math.round(y*12); return `${Math.floor(i/12)}'${i%12}"`; };
+  const plate = (a, f, u, y, n, w, h, d, m) => a === 'x' ? B(f + n*d/2, y - h/2, u, d, h, w, m) : B(u, y - h/2, f + n*d/2, w, h, d, m);
+  for (const [room, a, f, u, y, n, k, title, note, mod] of P) {
+    if (k === 'sw') { const w = 0.14*(mod || 2) + 0.12; plate(a, f, u, y, n, w, 0.42, 0.04, SWB);
+      for (let i = 0; i < (mod || 2); i++) plate(a, f + n*0.03, u - w/2 + 0.13 + i*0.14, y + 0.06, n, 0.11, 0.18, 0.02, SWK); }
+    else if (k === 's6' || k === 'usb') { plate(a, f, u, y, n, 0.42, 0.3, 0.04, SWB); plate(a, f + n*0.03, u - 0.08, y, n, 0.14, 0.14, 0.02, SWK);
+      if (k === 'usb') plate(a, f + n*0.03, u + 0.1, y, n, 0.1, 0.12, 0.02, M('#2b2d31')); }
+    else if (k === 's16' || k === 'ac') { plate(a, f, u, y, n, 0.42, 0.42, 0.04, SWB); plate(a, f + n*0.03, u + 0.05, y - 0.03, n, 0.2, 0.2, 0.02, SWK); plate(a, f + n*0.035, u - 0.13, y + 0.12, n, 0.05, 0.05, 0.02, RED); }
+    else if (k === 'data') { plate(a, f, u, y, n, 0.28, 0.28, 0.04, SWB); plate(a, f + n*0.03, u, y, n, 0.1, 0.08, 0.02, BLUE); }
+    else if (k === 'db') { plate(a, f, u, y, n, 1.25, 1.6, 0.33, DBM); plate(a, f + n*0.34, u, y, n, 1.1, 0.3, 0.02, GREY); plate(a, f + n*0.34, u - 0.45, y + 0.3, n, 0.06, 0.2, 0.03, GREY); }
+    else if (k === 'inv') { plate(a, f, u, y, n, 1.3, 1.6, 0.55, M('#2f3236', {roughness:.45})); plate(a, f + n*0.56, u, y + 0.4, n, 0.5, 0.25, 0.01, M('#0d2233', {emissive:'#1b6fa8', emissiveIntensity:.5}));
+      col(a === 'x' ? Math.min(f, f + n*0.55) : u - 0.65, a === 'x' ? u - 0.65 : Math.min(f, f + n*0.55), a === 'x' ? Math.max(f, f + n*0.55) : u + 0.65, a === 'x' ? u + 0.65 : Math.max(f, f + n*0.55)); }
+    // marker for the Electrical view
+    const mk = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), new THREE.MeshBasicMaterial({color: KC[k] || '#fff', depthTest:false, transparent:true, opacity:.95}));
+    const off = (k === 'db' || k === 'inv') ? 0.7 : 0.12; a === 'x' ? mk.position.set(f + n*off, y, u) : mk.position.set(u, y, f + n*off); mk.renderOrder = 999; ELEC_FX.add(mk);
+    const rating = {acx:'AC cable', sw:'Switches', ex:'Switches', s6:'6A', usb:'6A + USB', s16:'16A', ac:'20A', data:'Data', db:'DB', inv:'Inverter'}[k];
+    ELEC.push({room, k, pos: mk.position.clone(), title, note, rating, h: ft(y), mk});
+  }
+  // cable / pipe runs (concealed in walls or the false ceiling), shown only in the Electrical view
+  const RUN = (pts, color) => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(c, pts.length*12, 0.045, 6, false), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true, opacity:.8})); m.renderOrder = 998; ELEC_FX.add(m); };
+  RUN([[28.3,7.6,29.3],[27.6,8.9,33.0],[23.8,8.9,33.0],[23.8,6.6,33.0]], '#4c8dff');                       // fibre: shaft → DB
+  RUN([[23.8,8.9,33.0],[22.4,8.9,33.1],[14.9,8.9,33.1],[14.9,1.6,33.1]], '#4c8dff');                        // fibre / LAN: DB → router in the console
+  for (const x of [14.6, 19.9]) RUN([[17.25,1.4,33.12],[x,1.4,33.12],[x,7.2,33.12]], '#f08a3c');           // speaker wire chases behind the TV wall
+  RUN([[22.3,8.2,5.6],[22.8,8.2,5.6],[22.8,8.2,14.9],[27.4,4.4,15.4]], '#5fd3e6');                          // AC copper + drain through the duct to the outdoor unit
+  RUN([[23.8,8.9,33.0],[22.5,9.2,28],[17.25,9.2,20],[12.6,9.2,11.2],[16.9,9.2,0.4]], '#a66bff');            // main sub-circuit trunk in the false ceiling
+}
+
+/* ---------- Electrical view: markers, labels and the room's point list ---------- */
+let ELON = false;
+const EKC = {acx:'#e5484d', sw:'#3fbf7f', ex:'#3fbf7f', s6:'#f2b33d', usb:'#f2b33d', s16:'#e5484d', ac:'#e5484d', data:'#4c8dff', db:'#a66bff', inv:'#a66bff'};
+const CIRCUITS = [
+  ['C1','Lights + fans (whole flat)','6A MCB','Yes'], ['C2','Living + bedroom sockets, TV, router, USB','16A MCB','Yes'],
+  ['C3','Kitchen counter sockets, RO, chimney','20A MCB','RO + chimney only'], ['C4','Fridge','16A MCB','Yes'],
+  ['C5','Microwave / induction','20A MCB','No'], ['C6','Washer + dishwasher (dry balcony)','20A MCB','No'],
+  ['C7','Common toilet geyser','20A DP MCB','No'], ['C8','Master toilet geyser','20A DP MCB','No'],
+  ['C9','Master AC (Daikin 1.5 t), socket at the outdoor unit','20A MCB','No'], ['C10','Bedroom 1 AC (future)','20A MCB','No'], ['C11','Bedroom 2 AC (future)','20A MCB','No'],
+  ['RCCB','30 mA on all socket + wet-area circuits','—','—']];
+const inRoomE = p => { const k = cur && cur.k; if (!k) return false; const grp = {b3:['b3','balS'], balS:['b3','balS'], lobby:['lobby','foyer'], foyer:['lobby','foyer'], living:['living','balL'], balL:['living','balL'], passage:['passage','t1'], t1:['passage','t1'], t2:['t2','b3']}[k] || [k]; return grp.includes(p.room); };
+function renderElec() {
+  if (!ELON) return;
+  const R = cur, pts = ELEC.filter(p => inRoomE(p));
+  $('elec').innerHTML = `<h2>Electrical · ${R ? R.n : ''}</h2>
+  <div class="lg"><span><i style="background:#3fbf7f"></i>Switches</span><span><i style="background:#f2b33d"></i>6A</span><span><i style="background:#e5484d"></i>16A / 20A</span><span><i style="background:#4c8dff"></i>Data</span><span><i style="background:#a66bff"></i>DB / inverter</span></div>
+  <ul>${pts.map(p => `<li><i style="background:${EKC[p.k]}"></i><b>${p.title}</b><span>${p.rating} · centre at ${p.h} from floor${p.note ? ' · ' + p.note : ''}</span></li>`).join('') || '<li>No points in this area.</li>'}</ul>
+  <details><summary>Circuits & inverter (${ELEC.length} points in all)</summary><table>${CIRCUITS.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>Inverter: ${c[3]}</td></tr>`).join('')}</table>
+  <p style="color:var(--mute);margin:6px 0 0">Heights are to the centre of the plate. Switch boards 4'0" (Indian standard 1.2 m), bedside 2'6", counter 3'6", low sockets 1'0". Use FRLS copper wire: 1.5 sq mm lights, 2.5 sq mm 6A/16A, 4 sq mm geysers and ACs. Prefer BLDC fans so the 1100 VA inverter carries the whole flat.</p></details>`;
+}
+$('elecBtn').addEventListener('click', () => {
+  ELON = !ELON; ELEC_FX.visible = ELON; $('elecBtn').classList.toggle('on', ELON); $('elec').classList.toggle('open', ELON);
+  $('elabels').style.display = ELON ? '' : 'none'; if (TOUCH) $('ctrl').classList.remove('open'); renderElec();
+});
+const ELabelEls = ELEC.map(p => { const d = document.createElement('div'); d.style.borderLeftColor = EKC[p.k]; d.innerHTML = `<b>${p.rating}</b> · ${p.title.replace(/ \(.*\)/, '')}<br>${p.h}`; $('elabels').appendChild(d); return d; });
+$('elabels').style.display = 'none';
+const ev3 = new THREE.Vector3();
+function placeElec() {
+  if (!ELON) return;
+  const w = innerWidth, h = innerHeight; let shown = 0;
+  ELEC.forEach((p, i) => { const el = ELabelEls[i];
+    const dist = Math.hypot(p.pos.x - camera.position.x, p.pos.z - camera.position.z);
+    ev3.copy(p.pos).project(camera);
+    const inR = inRoomE(p); p.mk.visible = inR || mode !== 'walk';
+    const ok = mode !== 'walk' ? false : (inR && dist < 16 && ev3.z < 1 && Math.abs(ev3.x) < 1.05 && Math.abs(ev3.y) < 1.05 && shown < 16);
+    el.style.display = ok ? '' : 'none'; if (!ok) return; shown++;
+    el.style.left = ((ev3.x + 1)/2*w) + 'px'; el.style.top = ((1 - ev3.y)/2*h) + 'px'; });
+}
+
+/* ---------- 2D PLAN: measured floor plan + front drawings of every built-in, with a ft-in / cm / mm switch and print ---------- */
+{
+  let UNIT = 'ft';
+  const fmt = (f, u = UNIT) => {
+    if (u === 'mm') return Math.round(f*304.8) + ' mm';
+    if (u === 'cm') return (Math.round(f*30.48*2)/2).toFixed(1).replace(/\.0$/, '') + ' cm';
+    let i = Math.round(f*12*4)/4, ft = Math.floor(i/12), inch = i - ft*12; const fr = {0:'', 0.25:'¼', 0.5:'½', 0.75:'¾'}[inch % 1];
+    return `${ft}'${Math.floor(inch)}${fr}"`;
+  };
+  const num = f => fmt(f).replace(/ (mm|cm)$/, '');
+  // ---- front drawings. Each wall: axis/plane of the wall face, u maps model coordinates to left→right as you stand facing it.
+  // box: [a, b, y0, y1, kind, label, depth]   (a, b in model coords along the wall; kinds: door, drawer, glass, open, flap, fixed, app, opening, top, plinth, panel)
+  const EL = [
+    {k:'kitHob', room:'Kitchen', t:'Kitchen · hob wall (sink, hob, chimney)', axis:'x', plane:32.275, u0:20.225, u1:28.175, flip:false,
+     note:'Worktop 2\'11½" high (905 mm incl. 25 mm stone), 1\'11½" deep. Plinth 4¼" recessed. Wall cabinets start 2\'0½" above the worktop; chimney bottom 2\'6" above the hob. Lofts run to the ceiling. Corner on the right is a blind corner reached from the fridge-wall pull-out.',
+     B:[[20.225,28.175,0,0.36,'plinth','Plinth',1.7],[20.225,20.6,0.38,2.82,'fixed','Filler',1.8],[20.6,22.4,0.38,2.82,'door','Sink: 2 doors',1.8],[22.4,23.65,0.38,2.82,'door','1 door',1.8],
+        [23.65,26.15,0.38,2.82,'drawer','3 drawers (under hob)',1.8],[26.15,26.375,0.38,2.82,'fixed','Filler',1.8],[26.375,28.175,0.38,2.82,'fixed','Blind corner',1.8],
+        [20.225,28.175,2.85,2.97,'top','Worktop (stone)',1.95],[23.9,25.9,2.97,3.03,'app','3-burner hob 2\'0"',1.6],
+        [20.225,21.3,5.0,7.4,'door','1 door',1.1],[21.3,22.4,5.0,7.4,'door','1 door · RO inside',1.1],[22.4,23.915,5.0,7.4,'glass','Glass door, lit',1.1],
+        [23.915,25.885,5.5,5.95,'app','Chimney 60 cm',1.45],[23.915,25.885,5.95,7.4,'door','Over chimney (duct inside)',1.1],[25.885,27.075,5.0,7.4,'flap','Glass lift-up flaps',1.1],[27.075,28.175,5.0,9.42,'fixed','Corner block',1.1],
+        [20.225,21.3,7.4,9.42,'door','Loft',1.1],[21.3,22.4,7.4,9.42,'door','Loft',1.1],[22.4,23.915,7.4,9.42,'door','Loft',1.1],[23.915,25.885,7.4,9.42,'door','Loft',1.1],[25.885,27.075,7.4,9.42,'door','Loft',1.1]]},
+    {k:'kitFridge', room:'Kitchen', t:'Kitchen · fridge wall (fridge, microwave, pull-outs)', axis:'z', plane:28.175, u0:22.725, u1:32.275, flip:true,
+     note:'Leave 2–4" between the fridge and the side wall so its doors open past 90°, and 2" behind it for air. Microwave keeps an open space on its left for the side vents.',
+     B:[[22.85,25.15,0,6.0,'app','Fridge space 2\'3½" × 6\'0"',2.2],[25.4,32.275,0,0.36,'plinth','Plinth',1.7],[25.4,27.0,0.38,2.82,'drawer','3 drawers',1.8],[27.0,28.7,0.38,2.82,'door','2 doors',1.8],
+        [28.7,30.475,0.38,2.82,'door','Corner pull-out (2 baskets)',1.8],[30.475,32.275,0.38,2.82,'fixed','Hob-run corner',1.8],[25.4,32.275,2.85,2.97,'top','Worktop (stone)',1.95],
+        [25.515,27.285,2.97,3.95,'app','Microwave IFB 30BRC2',1.44],
+        [22.725,24.075,6.25,7.4,'door','Over fridge: 1 door',1.1],[24.075,25.425,6.25,7.4,'door','Over fridge: 1 door',1.1],
+        [25.425,26.8625,5.0,7.4,'door','1 door',1.1],[26.8625,28.3,5.0,7.4,'door','1 door',1.1],[28.3,29.7375,5.0,7.4,'door','1 door',1.1],[29.7375,31.175,5.0,7.4,'door','1 door',1.1],[31.175,32.275,5.0,9.42,'fixed','Corner block',1.1],
+        [22.725,25.425,7.4,9.42,'door','Loft: 2 doors',1.1],[25.425,31.175,7.4,9.42,'door','Loft: 4 doors',1.1]]},
+    {k:'b1w', room:'Bedroom 1', t:'Bedroom 1 · wardrobe wall', axis:'x', plane:0.475, u0:16.0, u1:25.775, flip:true,
+     note:'Wardrobe 8\'0" tall so its top meets the door-head line; one loft line across the whole wall. The bridge loft over the standout door is only 6½" deep (the standout recess).',
+     B:[[16.0,20.4,0,7.95,'door','Wardrobe: 3 doors',1.8],[16.0,20.4,7.95,9.42,'door','Loft: 3 doors',1.8],[20.8,25.4,0,7.6,'opening','Standout sliding door',0],[20.4,25.775,7.95,9.42,'door','Bridge loft: 4 doors',0.55]]},
+    {k:'b2w', room:'Bedroom 2', t:'Bedroom 2 / study · wardrobe wall', axis:'x', plane:0.475, u0:5.825, u1:15.6, flip:true,
+     note:'Same loft line as bedroom 1 (8\'0").',
+     B:[[10.6,15.6,0,7.95,'door','Wardrobe: 2 doors',1.8],[10.6,15.6,7.95,9.42,'door','Loft: 3 doors',1.8],[5.8,10.2,0,7.6,'opening','Standout sliding door',0],[5.825,10.6,7.95,9.42,'door','Bridge loft: 4 doors',0.55]]},
+    {k:'b3w', room:'Master bedroom', t:'Master bedroom · wardrobe wall (door side)', axis:'z', plane:10.875, u0:12.225, u1:22.2, flip:true,
+     note:'Rounded open unit next to the door: quarter-round 1\'4¾" radius, shelves at 2\'0", 5\'11½", 6\'7½", hanging rail at 5\'7¼". Lofts in one line at 7\'4½" up to the ceiling.',
+     B:[[16.6,22.2,0,7.3,'door','Wardrobe: 4 doors (1 mirror)',2.0],[16.6,22.2,7.38,9.495,'door','Loft: 4 doors',2.0],[15.2,16.6,0,7.3,'open','Rounded open unit',2.0],[15.2,16.6,7.38,9.495,'door','Loft: 1 door',2.0],
+        [12.3,14.9,0,7.2,'opening','Room door',0],[12.225,15.2,7.38,9.495,'door','Loft over door: 2 doors',2.0]]},
+    {k:'dress', room:'Master bedroom · balcony side', t:'Dressing closet (balcony side)', axis:'z', plane:0.225, u0:7.85, u1:11.775, flip:false,
+     note:'Ends exactly at the beam face. Table top 2\'6¾" with a 6" raised makeup ledge at the back; mirror 2\'2½" × 3\'1¼" with vanity bulbs.',
+     B:[[7.85,9.15,0,7.3,'door','Tall tower: 1 door',1.5],[7.85,9.15,7.38,9.495,'door','Loft: 1 door',1.5],[10.605,11.775,0.12,2.43,'drawer','3 drawers',1.5],[9.21,10.55,2.05,2.45,'drawer','Slim drawer',1.5],
+        [9.15,11.775,2.45,2.57,'top','Table top',1.5],[9.3625,11.5625,3.3,6.4,'panel','Mirror',0.05],[9.15,11.775,6.85,9.495,'door','Upper cabinet: 2 doors',1.5]]},
+    {k:'tv', room:'Living', t:'Living · TV wall', axis:'z', plane:33.175, u0:12.225, u1:22.275, flip:true,
+     note:'Cream back panel up to the false ceiling with walnut side panels. Console floats 5" off the floor; subwoofer bay at its left end, router bay at its right end (as you face it). Speakers on brackets around the TV, wires in 25 mm conduits.',
+     B:[[12.225,22.275,0,8.95,'panel','Back panel (cream)',0.1],[13.45,21.05,0.42,1.81,'drawer','Floating console 7\'7¼"',1.5],[16.07,18.43,4.5,5.93,'app','TV 32"',0.2]]},
+    {k:'pass', room:'Passage', t:'Passage · basin wall (common toilet side)', axis:'x', plane:15.975, u0:11.325, u1:15.575, flip:false,
+     note:'Wall-hung vanity, top 2\'7¼" from floor. Mirror cabinet with a socket inside. Loft above door height to the ceiling.',
+     B:[[11.4,13.6,0,7.2,'opening','Common toilet door',0],[13.9,15.5,0.95,2.6,'door','Vanity: 2 doors',0.85],[14.1,15.4,4.2,6.2,'door','Mirror cabinet: 1 door',0.4],[11.325,15.575,7.6,9.42,'door','Loft: 3 doors',1.275]]},
+    {k:'dry', room:'Dry balcony', t:'Dry balcony · washer stack', axis:'x', plane:22.725, u0:16.0, u1:19.775, flip:true,
+     note:'Black kadappa: two 1½" side walls and a 1½" slab. Washer (540 × 857 × 568 mm) rolls out on a 4 cm wheel stand; Bosch dishwasher (600 × 845 × 600 mm) stands on the slab.',
+     B:[[16.0,18.4,0,3.19,'fixed','Kadappa frame',2.1],[16.13,18.27,0.13,2.94,'app','Washer on stand',1.86],[16.2,18.17,3.19,5.96,'app','Dishwasher',1.97],[16.0,19.775,7.75,9.42,'door','Loft: 2 doors',2.13]]},
+    {k:'shoe', room:'Entrance', t:'Entrance · shoe rack (outside, right of the door)', axis:'z', plane:28.625, u0:28.5, u1:32.3, flip:false,
+     note:'Wall-mounted metal rack, 4 tilt-out sections, hung 6" off the floor.',
+     B:[[29.09,31.71,0.5,4.64,'flap','Shoe rack: 4 flaps',0.56]]},
+  ];
+  const UNITS_EXTRA = [   // free-standing / bought items for reference
+    ['Bedroom 1','Bed (6\'0" × 4\'6" mattress)', 6.5, 1.5, 4.7], ['Master bedroom','Bed (6\'0" × 5\'0" mattress)', 6.5, 1.5, 5.2], ['Bedroom 2','Single bed (6\'0" × 3\'0")', 6.5, 1.5, 3.2]];
+
+  // ---- SVG helpers
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const KIND = {door:'#f4efe6', drawer:'#efe6d5', glass:'#dbe9ef', flap:'#dbe9ef', open:'#fbf8f2', fixed:'#d9d3c8', app:'#c9ced3', opening:'#ffffff', top:'#bdb6ab', plinth:'#6d665d', panel:'#ece6dc'};
+  function elevSVG(E) {
+    const W = E.u1 - E.u0, Hh = 9.5, P = 1.6, S = 64;
+    const fit = (txt, w, max) => Math.min(max, (w - 6)/(String(txt).length*0.58));     // px per ft
+    const X = m => (E.flip ? (E.u1 - m) : (m - E.u0)) * S + P*S, Y = y => (Hh - y) * S + 0.4*S;
+    let g = `<rect x="${P*S}" y="${0.4*S}" width="${W*S}" height="${Hh*S}" fill="#fff" stroke="#bbb" stroke-dasharray="4 4"/>`;
+    g += `<line x1="${P*S - 10}" y1="${Y(0)}" x2="${(P+W)*S + 10}" y2="${Y(0)}" stroke="#222" stroke-width="2"/>`;
+    const bx = E.B.map((b, i) => { const [a, c, y0, y1, k, lab] = b; const x0 = Math.min(X(a), X(c)), w = Math.abs(X(c) - X(a)), ht = (y1 - y0)*S;
+      const dash = k === 'opening' ? ' stroke-dasharray="6 4"' : '';
+      let r = `<rect x="${x0}" y="${Y(y1)}" width="${w}" height="${ht}" fill="${KIND[k] || '#eee'}" stroke="#444" stroke-width="1.2"${dash}/>`;
+      if (k === 'door' && w > 30 && ht > 30) { const mm = /(\d+) doors?/.exec(lab), n = mm ? +mm[1] : Math.max(1, Math.round(w/(S*1.6))); for (let j = 1; j < n; j++) r += `<line x1="${x0 + j*w/n}" y1="${Y(y1)}" x2="${x0 + j*w/n}" y2="${Y(y0)}" stroke="#777"/>`; }
+      if (k === 'drawer' && ht > 40 && /3 drawers/.test(lab)) for (const p of [0.35, 0.65]) r += `<line x1="${x0}" y1="${Y(y0) - p*ht}" x2="${x0 + w}" y2="${Y(y0) - p*ht}" stroke="#777"/>`;
+      const f1 = fit(lab, w, ht > 50 ? 13 : 11), dimT = num(c - a) + ' × ' + num(y1 - y0), f2 = fit(dimT, w, 11.5);
+      if (ht > 14 && f1 >= 7) r += `<text x="${x0 + w/2}" y="${Y(y1) + ht/2 - (ht > 34 && f2 >= 7 ? 7 : 0)}" font-size="${f1.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#222">${esc(lab)}</text>`;
+      if (ht > 34 && f2 >= 7) r += `<text x="${x0 + w/2}" y="${Y(y1) + ht/2 + 9}" font-size="${f2.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#a0522d">${esc(dimT)}</text>`;
+      return r; }).join('');
+    // height dimension chain on the right: unique levels
+    const lv = [...new Set([0, ...E.B.flatMap(b => [b[2], b[3]]), 9.5].map(v => +v.toFixed(3)))].sort((a, b) => a - b).filter((v, i, A) => i === 0 || v - A[i-1] > 0.03);
+    const xr = (P + W)*S + 22; let d = `<line x1="${xr}" y1="${Y(0)}" x2="${xr}" y2="${Y(9.5)}" stroke="#a0522d"/>`;
+    let lastY = 1e9, sh = 0; for (const v of lv) { const yy = Y(v); sh = lastY - yy < 13 ? (sh ? 0 : 62) : 0; lastY = yy; d += `<line x1="${xr - 5}" y1="${yy}" x2="${xr + 5 + sh}" y2="${yy}" stroke="#a0522d"/><text x="${xr + 8 + sh}" y="${yy + 4}" font-size="11" fill="#a0522d">${esc(num(v))}</text>`; }
+    // width chain along the bottom for floor-level boxes, and top for the loft
+    const chain = (filter, yy) => { const ed = [...new Set(E.B.filter(filter).flatMap(b => [b[0], b[1]]).map(v => +v.toFixed(3)))].sort((a, b) => a - b); let s = '';
+      for (let i = 0; i < ed.length; i++) { s += `<line x1="${X(ed[i])}" y1="${yy - 5}" x2="${X(ed[i])}" y2="${yy + 5}" stroke="#2b5fb5"/>`;
+        if (i) { const L = ed[i] - ed[i-1]; if (L > 0.12) { const tx = num(L), px = Math.abs(X(ed[i]) - X(ed[i-1])); s += `<line x1="${X(ed[i-1])}" y1="${yy}" x2="${X(ed[i])}" y2="${yy}" stroke="#2b5fb5"/><text x="${(X(ed[i-1]) + X(ed[i]))/2}" y="${yy - 4}" font-size="${Math.min(11, Math.max(7, px/(tx.length*0.6))).toFixed(1)}" text-anchor="middle" fill="#2b5fb5">${px > 18 ? esc(tx) : ''}</text>`; } } }
+      return s; };
+    d += chain(b => b[2] < 3 && b[4] !== 'top' && b[4] !== 'plinth', Y(0) + 22) + chain(b => b[3] > 9, 0.4*S - 8 + 0);
+    // electrical points on this wall
+    const ep = ELEC.filter(p => { const along = E.axis === 'x' ? p.pos.z : p.pos.x, f = E.axis === 'x' ? p.pos.x : p.pos.z; return Math.abs(f - E.plane) < 1.0 && along >= Math.min(E.u0, E.u1) - 0.2 && along <= Math.max(E.u0, E.u1) + 0.2; })
+      .map(p => { const along = E.axis === 'x' ? p.pos.z : p.pos.x; return `<circle cx="${X(along)}" cy="${Y(p.pos.y)}" r="6" fill="${EKC[p.k]}" stroke="#222"/><text x="${X(along) + 8}" y="${Y(p.pos.y) - 6}" font-size="10" fill="#222">${esc(p.rating)} @ ${esc(num(p.pos.y))}</text>`; }).join('');
+    // overall
+    d += `<text x="${P*S + W*S/2}" y="${Y(0) + 44}" font-size="12" text-anchor="middle" font-weight="700" fill="#2b5fb5">Wall length shown: ${esc(fmt(W))}</text>`;
+    return `<svg viewBox="0 0 ${(P + W)*S + 170} ${(Hh + 1.6)*S}" style="max-width:${(P + W)*S + 170}px">${g}${bx}${d}${ep}</svg>`;
+  }
+  function planSVG() {
+    const S = 22, ox = 1.5, oz = 1.5, X = x => (x + ox)*S, Z = z => (z + oz)*S, Wd = 36, Hd = 41;
+    let s = `<rect width="${Wd*S}" height="${Hd*S}" fill="#fff"/>`;
+    for (const R of ROOMS) { if (R.k === 'entry') continue; const [a, b, c, d] = R.r; s += `<rect x="${X(a)}" y="${Z(b)}" width="${(c - a)*S}" height="${(d - b)*S}" fill="${R.k === 'foyer' ? '#f4f4f4' : '#faf7f1'}"/>`; }
+    // built-in footprints
+    const fp = [[30.475,20.225,32.275,28.175],[25.4,26.375,32.275,28.175],[0.475,16,2.275,20.4],[0.475,10.6,2.275,15.6],[16.6,8.875,22.2,10.875],[15.2,8.875,16.6,10.875],
+      [7.85,0.225,11.775,1.725],[13.45,31.455,21.05,32.955],[15.125,13.9,15.975,15.5],[22.725,16,24.825,18.4],[29.09,28.625,31.71,29.185],[22.85,25.85,25.15,28.05],[23.1,2.97,24.7,4.47]];
+    for (const [x0, z0, x1, z1] of fp) s += `<rect x="${X(x0)}" y="${Z(z0)}" width="${(x1 - x0)*S}" height="${(z1 - z0)*S}" fill="#e9dcc6" stroke="#8a6a50"/>`;
+    // walls
+    for (const w of W) { const [x1, z1, x2, z2, , , ops] = w; if (Math.min(x1, x2) > 33 || Math.max(z1, z2) > 39) continue; const hor = z1 === z2, c = hor ? z1 : x1, s0 = hor ? Math.min(x1, x2) : Math.min(z1, z2), s1 = hor ? Math.max(x1, x2) : Math.max(z1, z2);
+      const cuts = (ops || []).map(o => [o.s, o.e, o]).sort((a, b) => a[0] - b[0]); let u = s0;
+      const seg = (a, b) => { if (b - a < 0.01) return; s += hor ? `<rect x="${X(a)}" y="${Z(c - T/2)}" width="${(b - a)*S}" height="${T*S}" fill="#2b2b2b"/>` : `<rect x="${X(c - T/2)}" y="${Z(a)}" width="${T*S}" height="${(b - a)*S}" fill="#2b2b2b"/>`; };
+      for (const [a, b, o] of cuts) { seg(u, a); u = b;
+        if (o.t === 'window' || o.t === 'slide') s += hor ? `<rect x="${X(a)}" y="${Z(c - 0.06)}" width="${(b - a)*S}" height="${0.12*S}" fill="#9cc7e0"/>` : `<rect x="${X(c - 0.06)}" y="${Z(a)}" width="${0.12*S}" height="${(b - a)*S}" fill="#9cc7e0"/>`;
+        if (o.leaf) { const hv = o.leaf.h === 's' ? a : b, L = b - a, dir = o.leaf.d; const hx = hor ? X(hv) : X(c), hz = hor ? Z(c) : Z(hv);
+          const ex = hor ? X(hv) : X(c + dir*L), ez = hor ? Z(c + dir*L) : Z(hv), fx = hor ? X(o.leaf.h === 's' ? b : a) : X(c), fz = hor ? Z(c) : Z(o.leaf.h === 's' ? b : a);
+          s += `<line x1="${hx}" y1="${hz}" x2="${ex}" y2="${ez}" stroke="#555" stroke-width="1.5"/><path d="M${ex} ${ez} A${L*S} ${L*S} 0 0 ${((o.leaf.h === 's') === (dir > 0)) === hor ? 0 : 1} ${fx} ${fz}" fill="none" stroke="#999" stroke-dasharray="3 3"/>`; }
+        s += `<text x="${hor ? X((a + b)/2) : X(c) + (c > 16 ? -6 : 6)}" y="${hor ? Z(c) - 6 : Z((a + b)/2)}" font-size="9" fill="#2b5fb5" text-anchor="middle">${esc(num(b - a))}</text>`; }
+      seg(u, s1); }
+    // room names + clear sizes
+    for (const R of ROOMS) { if (R.k === 'entry' || R.k === 'passage') continue; const [a, b, c, d] = R.r; const cx = X((a + c)/2), cz = Z((b + d)/2);
+      s += `<text x="${cx}" y="${cz - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#222">${esc(R.n.replace(/ \(.*\)/, '').replace(' · balcony side', ' (balcony side)'))}</text><text x="${cx}" y="${cz + 10}" font-size="10" text-anchor="middle" fill="#a0522d">${esc(num(c - a - T) + ' × ' + num(d - b - T))}</text>${R.k !== 'foyer' ? `<text x="${cx}" y="${cz + 22}" font-size="8.5" text-anchor="middle" fill="#888">brochure ${esc(R.d)}</text>` : ''}`; }
+    // electrical numbers
+    ELEC.forEach((p, i) => { s += `<circle cx="${X(p.pos.x)}" cy="${Z(p.pos.z)}" r="5" fill="${EKC[p.k]}" stroke="#222" stroke-width=".8"/><text x="${X(p.pos.x)}" y="${Z(p.pos.z) + 3}" font-size="6.5" text-anchor="middle" fill="#000">${i + 1}</text>`; });
+    s += `<text x="${X(0)}" y="${Z(-0.6)}" font-size="11" fill="#666">Top view · walls black · sizes between wall faces · glass blue · built-ins tan · numbered dots = electrical schedule</text>`;
+    return `<svg viewBox="0 0 ${Wd*S} ${Hd*S}" style="max-width:${Wd*S}px">${s}</svg>`;
+  }
+  function render() {
+    const rows = [];
+    for (const E of EL) for (const b of E.B) { const [a, c, y0, y1, k, lab, dep] = b; if (['opening','plinth','top','app'].includes(k) && !/Worktop|Fridge space|Kadappa/.test(lab)) continue;
+      rows.push(`<tr><td>${esc(E.room)}</td><td>${esc(lab)}</td><td>${fmt(Math.abs(c - a))}</td><td>${fmt(y1 - y0)}</td><td>${dep ? fmt(dep) : '—'}</td><td>${fmt(y0)}</td><td>${fmt(y1)}</td></tr>`); }
+    const el = ELEC.map((p, i) => `<tr><td>${i + 1}</td><td>${esc((roomOf(p.room) || {n:p.room}).n)}</td><td>${esc(p.title)}</td><td>${esc(p.rating)}</td><td>${fmt(p.pos.y)}</td><td>${esc(p.note || '')}</td></tr>`).join('');
+    $('plan2d').innerHTML = `<div class="ph"><b>2D Plan · B-1412</b>
+      <div class="seg">${['ft','cm','mm'].map(u => `<button data-u="${u}" class="${UNIT === u ? 'on' : ''}">${u === 'ft' ? 'ft-in' : u}</button>`).join('')}</div>
+      <button id="pPrint">Print / PDF</button><button id="pClose">Close</button></div>
+      <div class="pb">
+      <p class="warn">These sizes come from the builder's brochure plan and the 3D model. Before anyone cuts wood or chases a wall, tape-measure each wall on site and adjust: walls are rarely exactly to drawing (plaster adds 12–20 mm per face).</p>
+      <h3>1 · Floor plan</h3><div class="pw">${planSVG()}</div><p class="sm mob">Swipe sideways on the drawings, or pinch to zoom.</p>
+      <h3>2 · Front drawings (as you stand facing each wall)</h3>
+      ${EL.map(E => `<section><h4>${esc(E.t)}</h4><p>${esc(E.note)}</p>${elevSVG(E)}</section>`).join('')}
+      <h3>3 · Cut list: every built-in unit</h3>
+      <table><tr><th>Room</th><th>Unit</th><th>Width</th><th>Height</th><th>Depth</th><th>From floor</th><th>Top at</th></tr>${rows.join('')}</table>
+      <p class="sm">Carcass: 18 mm BWP plywood (wet areas: BWP + laminate both sides, or WPC under sinks). Shutters 18 mm with 1 mm edge band. Hinges: soft-close, 110° (corner units 165°). Drawers: soft-close telescopic channels, full extension.</p>
+      <h3>4 · Electrical schedule (${ELEC.length} points)</h3>
+      <table><tr><th>#</th><th>Room</th><th>Point</th><th>Rating</th><th>Centre height</th><th>Note</th></tr>${el}</table>
+      <table><tr><th>Circuit</th><th>Feeds</th><th>MCB</th><th>On inverter</th></tr>${CIRCUITS.map(c => `<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</table>
+      <p class="sm">Wire: FRLS copper. 1.5 sq mm lights/fans, 2.5 sq mm 6A/16A sockets, 4 sq mm geysers and ACs, 6 sq mm main to the DB. Conduits 25 mm PVC, separate conduit for data (LAN/fibre/HDMI). Earth every socket.</p>
+      </div>`;
+    $('plan2d').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { UNIT = b.dataset.u; const sc = $('plan2d').scrollTop; render(); $('plan2d').scrollTop = sc; });
+    $('pClose').onclick = () => $('plan2d').classList.remove('open');
+    $('pPrint').onclick = () => window.print();
+  }
+  $('planBtn').addEventListener('click', () => { render(); $('plan2d').classList.add('open'); if (TOUCH) $('ctrl').classList.remove('open'); });
+}
+
 /* ---------- overview labels ---------- */
 $('labels').innerHTML = ROOMS.filter(R => R.k !== 'passage').map(R => `<div data-k="${R.k}"><b>${R.n}</b><span>${R.d}</span></div>`).join('');
 const labelEls = [...$('labels').children];
@@ -2005,7 +2328,7 @@ function loop(now) {
     }
     camera.position.set(pos.x, EYE, pos.z); camera.rotation.set(pitch, yaw, 0);
     const R = roomAt(pos.x, pos.z);
-    if (R && R !== cur) { cur = R; $('rn').textContent = R.n; $('rd').textContent = R.d; renderPaint(); updateLightBtn(); }
+    if (R && R !== cur) { cur = R; $('rn').textContent = R.n; $('rd').textContent = R.d; renderPaint(); updateLightBtn(); renderElec(); }
   } else {
     const c = new THREE.Vector3(17, 0, 16.7);
     camera.position.set(c.x + orbit.r*Math.sin(orbit.phi)*Math.sin(orbit.theta), orbit.r*Math.cos(orbit.phi), c.z + orbit.r*Math.sin(orbit.phi)*Math.cos(orbit.theta));
@@ -2024,6 +2347,7 @@ function loop(now) {
         if (o.lid) { const out = Math.hypot(o.g.position.x, o.g.position.z) > 0.9*Math.hypot(o.dx, o.dz); o.lid.rotation.x += ((o.open && out ? o.lidA : 0) - o.lid.rotation.x)*k; } }
     } }
   if (HQ && composer) composer.render(); else renderer.render(scene, camera);
+  placeElec();
   drawMap();
   requestAnimationFrame(loop);
 }
