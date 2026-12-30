@@ -37,8 +37,14 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 .seg button:last-child{border-radius:0 10px 10px 0}
 #paint{right:12px;top:76px;padding:12px 14px;width:250px}
 #paint h2{margin:0 0 8px;font-size:14px}
-#elec{right:12px;top:76px;padding:10px 12px;width:300px;max-height:calc(100vh - 300px);overflow:auto;display:none;font-size:12.5px;line-height:1.35}
+#elec{right:12px;top:232px;padding:10px 12px;width:300px;max-height:calc(100vh - 420px);overflow:auto;display:none;font-size:12.5px;line-height:1.35}
 #elec.open{display:block}
+#elec .eh{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+#elec .eh h2{margin:0;flex:1}
+#elec .eh button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
+#elec .eb{margin-top:8px}
+#elec.min{max-height:none;overflow:visible;width:auto;padding:7px 10px}
+#elec.min .eb{display:none}
 #elec h2{margin:0 0 6px;font-size:14px}
 #elec .lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px;color:var(--mute)}
 #elec .lg i,#elec li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
@@ -149,7 +155,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v22</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v23</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -175,7 +181,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 22 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 23 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1779,7 +1785,7 @@ function setTime(t) {
 /* ---------- navigation ---------- */
 const pos = {x:26.6, z:31.1}; let yaw = Math.PI/2, pitch = -0.05, mode = 'walk';
 const orbit = {theta:-0.5, phi:0.62, r:innerWidth < innerHeight ? 52 : 40};
-const EYE = 5.3, RAD = 0.6;
+const EYE = 5.05, RAD = 0.6;   // eye level of a 5'5" person (eyes ~4.5" below the top of the head)
 const blocked = (x, z) => colliders.some(c => x > c[0]-RAD && x < c[2]+RAD && z > c[1]-RAD && z < c[3]+RAD);
 const keys = {};
 addEventListener('keydown', e => {
@@ -2074,12 +2080,15 @@ const inRoomE = p => { const k = cur && cur.k; if (!k) return false; const grp =
 function renderElec() {
   if (!ELON) return;
   const R = cur, pts = ELEC.filter(p => inRoomE(p));
-  $('elec').innerHTML = `<h2>Electrical · ${R ? R.n : ''}</h2>
+  $('elec').innerHTML = `<div class="eh"><h2>Electrical · ${R ? R.n : ''} <span style="color:var(--mute);font-weight:400">(${pts.length})</span></h2><button>${ELMIN ? 'Show details ▴' : 'Hide ▾'}</button></div><div class="eb">
   <div class="lg"><span><i style="background:#3fbf7f"></i>Switches</span><span><i style="background:#f2b33d"></i>6A</span><span><i style="background:#e5484d"></i>16A / 20A</span><span><i style="background:#4c8dff"></i>Data</span><span><i style="background:#a66bff"></i>DB / inverter</span></div>
   <ul>${pts.map(p => `<li><i style="background:${EKC[p.k]}"></i><b>${p.title}</b><span>${p.rating} · centre at ${p.h} from floor${p.note ? ' · ' + p.note : ''}</span></li>`).join('') || '<li>No points in this area.</li>'}</ul>
   <details><summary>Circuits & inverter (${ELEC.length} points in all)</summary><table>${CIRCUITS.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>Inverter: ${c[3]}</td></tr>`).join('')}</table>
-  <p style="color:var(--mute);margin:6px 0 0">Heights are to the centre of the plate. Switch boards 4'0" (Indian standard 1.2 m), bedside 2'6", counter 3'6", low sockets 1'0". Use FRLS copper wire: 1.5 sq mm lights, 2.5 sq mm 6A/16A, 4 sq mm geysers and ACs. Prefer BLDC fans so the 1100 VA inverter carries the whole flat.</p></details>`;
+  <p style="color:var(--mute);margin:6px 0 0">Heights are to the centre of the plate. Switch boards 4'0" (Indian standard 1.2 m), bedside 2'6", counter 3'6", low sockets 1'0". Use FRLS copper wire: 1.5 sq mm lights, 2.5 sq mm 6A/16A, 4 sq mm geysers and ACs. Prefer BLDC fans so the 1100 VA inverter carries the whole flat.</p></details></div>`;
 }
+let ELMIN = true;   // details start collapsed; markers and labels still show in 3D
+$('elec').classList.add('min');
+$('elec').addEventListener('click', e => { if (!e.target.closest('.eh')) return; ELMIN = !ELMIN; $('elec').classList.toggle('min', ELMIN); renderElec(); });
 $('elecBtn').addEventListener('click', () => {
   ELON = !ELON; ELEC_FX.visible = ELON; $('elecBtn').classList.toggle('on', ELON); $('elec').classList.toggle('open', ELON);
   $('elabels').style.display = ELON ? '' : 'none'; if (TOUCH) $('ctrl').classList.remove('open'); renderElec();
