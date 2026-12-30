@@ -149,7 +149,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v21</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v22</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -175,7 +175,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 21 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 22 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1968,12 +1968,12 @@ map.addEventListener('click', e => {
    Plates are always drawn (as they would be on site); the Electrical button adds coloured markers, labels and cable runs. ---------- */
 const ELEC = [], ELEC_FX = new THREE.Group(); ELEC_FX.visible = false; scene.add(ELEC_FX);
 {
-  const KC = {invx:'#a66bff', acx:'#e5484d', sw:'#3fbf7f', s6:'#f2b33d', s16:'#e5484d', usb:'#f2b33d', data:'#4c8dff', db:'#a66bff', ac:'#e5484d', ex:'#3fbf7f'};
+  const KC = {dbf:'#a66bff', invx:'#a66bff', acx:'#e5484d', sw:'#3fbf7f', s6:'#f2b33d', s16:'#e5484d', usb:'#f2b33d', data:'#4c8dff', db:'#a66bff', ac:'#e5484d', ex:'#3fbf7f'};
   const RED = M('#d8322f', {emissive:'#ff2a2a', emissiveIntensity:.6}), GREY = M('#c9c7c1', {roughness:.5}), DBM = M('#e9e8e4', {roughness:.4}), BLUE = M('#3a6fd8', {roughness:.5});
   // p: [room, axis, f (wall face), u (along wall), y (centre), n (facing), kind, title, note, modules]
   const P = [
     // ---- lobby: main DB + lithium inverter next to the main door (short cables, dry, ventilated)
-    ['lobby','z',33.175,23.8,5.75,-1,'db','Main distribution board (DB)','12-way: RCCB 30 mA + MCBs per circuit, inverter changeover (inverter is in the dry balcony loft); top at 6\'6"'],
+    ['lobby','z',28.625,25.25,5.0,1,'dbf','Main distribution board (DB), flush, behind the painting','12-way: RCCB 30 mA + MCBs, inverter changeover. Recessed in the wall; hang the painting on lift-off hooks so it comes off in one move'],
     ['lobby','x',27.755,29.4,3.9,-1,'ex','Lobby board (existing)','Lobby light, foyer light, passage spots · 1 × 6A'],
     ['lobby','x',22.725,29.6,1.0,1,'s6','6A socket','Vacuum charging (chime has its own socket beside it)'],
     ['foyer','x',28.245,29.3,7.6,1,'data','Fibre entry + CCTV point','Conduit from the shaft into the DB; spare for an outdoor camera'],
@@ -2040,28 +2040,29 @@ const ELEC = [], ELEC_FX = new THREE.Group(); ELEC_FX.visible = false; scene.add
       if (k === 'usb') plate(a, f + n*0.03, u + 0.1, y, n, 0.1, 0.12, 0.02, M('#2b2d31')); }
     else if (k === 's16' || k === 'ac') { plate(a, f, u, y, n, 0.42, 0.42, 0.04, SWB); plate(a, f + n*0.03, u + 0.05, y - 0.03, n, 0.2, 0.2, 0.02, SWK); plate(a, f + n*0.035, u - 0.13, y + 0.12, n, 0.05, 0.05, 0.02, RED); }
     else if (k === 'data') { plate(a, f, u, y, n, 0.28, 0.28, 0.04, SWB); plate(a, f + n*0.03, u, y, n, 0.1, 0.08, 0.02, BLUE); }
+    else if (k === 'dbf') { plate(a, f, u, y, n, 1.25, 1.6, 0.03, DBM); }
     else if (k === 'db') { plate(a, f, u, y, n, 1.25, 1.6, 0.33, DBM); plate(a, f + n*0.34, u, y, n, 1.1, 0.3, 0.02, GREY); plate(a, f + n*0.34, u - 0.45, y + 0.3, n, 0.06, 0.2, 0.03, GREY); }
     else if (k === 'inv') { plate(a, f, u, y, n, 1.3, 1.6, 0.55, M('#2f3236', {roughness:.45})); plate(a, f + n*0.56, u, y + 0.4, n, 0.5, 0.25, 0.01, M('#0d2233', {emissive:'#1b6fa8', emissiveIntensity:.5}));
       col(a === 'x' ? Math.min(f, f + n*0.55) : u - 0.65, a === 'x' ? u - 0.65 : Math.min(f, f + n*0.55), a === 'x' ? Math.max(f, f + n*0.55) : u + 0.65, a === 'x' ? u + 0.65 : Math.max(f, f + n*0.55)); }
     // marker for the Electrical view
     const mk = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), new THREE.MeshBasicMaterial({color: KC[k] || '#fff', depthTest:false, transparent:true, opacity:.95}));
-    const off = (k === 'db' || k === 'inv') ? 0.7 : 0.12; a === 'x' ? mk.position.set(f + n*off, y, u) : mk.position.set(u, y, f + n*off); mk.renderOrder = 999; ELEC_FX.add(mk);
-    const rating = {invx:'Inverter', acx:'AC cable', sw:'Switches', ex:'Switches', s6:'6A', usb:'6A + USB', s16:'16A', ac:'20A', data:'Data', db:'DB', inv:'Inverter'}[k];
+    const off = (k === 'db' || k === 'inv') ? 0.7 : k === 'dbf' ? 0.16 : 0.12; a === 'x' ? mk.position.set(f + n*off, y, u) : mk.position.set(u, y, f + n*off); mk.renderOrder = 999; ELEC_FX.add(mk);
+    const rating = {dbf:'DB', invx:'Inverter', acx:'AC cable', sw:'Switches', ex:'Switches', s6:'6A', usb:'6A + USB', s16:'16A', ac:'20A', data:'Data', db:'DB', inv:'Inverter'}[k];
     ELEC.push({room, k, pos: mk.position.clone(), title, note, rating, h: ft(y), mk});
   }
   // cable / pipe runs (concealed in walls or the false ceiling), shown only in the Electrical view
   const RUN = (pts, color) => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0);
     const m = new THREE.Mesh(new THREE.TubeGeometry(c, pts.length*12, 0.045, 6, false), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true, opacity:.8})); m.renderOrder = 998; ELEC_FX.add(m); };
-  RUN([[28.3,7.6,29.3],[27.6,8.9,33.0],[23.8,8.9,33.0],[23.8,6.6,33.0]], '#4c8dff');                       // fibre: shaft → DB
-  RUN([[23.8,8.9,33.0],[22.4,8.9,33.1],[14.9,8.9,33.1],[14.9,1.6,33.1]], '#4c8dff');                        // fibre / LAN: DB → router in the console
+  RUN([[28.3,7.6,29.3],[27.6,8.9,28.75],[25.25,8.9,28.75],[25.25,5.8,28.75]], '#4c8dff');                       // fibre: shaft → DB
+  RUN([[25.25,8.9,28.75],[22.7,8.9,29.6],[22.4,8.9,33.1],[14.9,8.9,33.1],[14.9,1.6,33.1]], '#4c8dff');                        // fibre / LAN: DB → router in the console
   for (const x of [14.6, 19.9]) RUN([[17.25,1.4,33.12],[x,1.4,33.12],[x,7.2,33.12]], '#f08a3c');           // speaker wire chases behind the TV wall
   RUN([[22.3,8.2,5.6],[22.8,8.2,5.6],[22.8,8.2,14.9],[27.4,4.4,15.4]], '#5fd3e6');                          // AC copper + drain through the duct to the outdoor unit
-  RUN([[23.8,8.9,33.0],[22.5,9.2,28],[17.25,9.2,20],[12.6,9.2,11.2],[16.9,9.2,0.4]], '#a66bff');            // main sub-circuit trunk in the false ceiling
+  RUN([[25.25,8.9,28.75],[22.5,9.2,28],[17.25,9.2,20],[12.6,9.2,11.2],[16.9,9.2,0.4]], '#a66bff');            // main sub-circuit trunk in the false ceiling
 }
 
 /* ---------- Electrical view: markers, labels and the room's point list ---------- */
 let ELON = false;
-const EKC = {invx:'#a66bff', acx:'#e5484d', sw:'#3fbf7f', ex:'#3fbf7f', s6:'#f2b33d', usb:'#f2b33d', s16:'#e5484d', ac:'#e5484d', data:'#4c8dff', db:'#a66bff', inv:'#a66bff'};
+const EKC = {dbf:'#a66bff', invx:'#a66bff', acx:'#e5484d', sw:'#3fbf7f', ex:'#3fbf7f', s6:'#f2b33d', usb:'#f2b33d', s16:'#e5484d', ac:'#e5484d', data:'#4c8dff', db:'#a66bff', inv:'#a66bff'};
 const CIRCUITS = [
   ['C1','Lights + fans (whole flat)','6A MCB','Yes'], ['C2','Living + bedroom sockets, TV, router, USB','16A MCB','Yes'],
   ['C3','Kitchen counter sockets, RO, chimney','20A MCB','RO + chimney only'], ['C4','Fridge','16A MCB','Yes'],
