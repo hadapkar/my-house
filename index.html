@@ -155,7 +155,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
   <h1>My 2.5 BHK</h1>
   <div class="sub">753 sq.ft carpet · walk-through model</div>
   <div class="sub credit">Textures, sky and some furniture: Poly Haven (CC0) · version 6</div>
-  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v26</span><span id="rd"></span><span id="rp"></span></div>
+  <div id="room"><b id="rn">Entrance lobby</b><span id="ver">v27</span><span id="rd"></span><span id="rp"></span></div>
 </header>
 <div id="ctrl" class="panel">
   <div class="seg" id="modeSeg"><button data-mode="walk" class="on">Walk</button><button data-mode="over">Overview</button></div>
@@ -181,7 +181,7 @@ button.on{background:var(--acc);color:#231a10;border-color:var(--acc)}
 <canvas id="map" class="panel" width="380" height="380"></canvas>
 <p id="help" class="panel">Drag to look · W A S D or arrows to move · Shift to run · E toggles the room light · click any door, wardrobe or drawer to open / close it · O opens the nearest room door</p>
 <div id="joy" aria-label="Move"><i></i></div>
-<p id="mhint" class="panel">Version 26 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
+<p id="mhint" class="panel">Version 27 · Left circle: walk · Drag: look around · Tap doors, wardrobes or drawers to open them · Rooms to jump</p>
 <div id="labels"></div>
 <div id="prog" class="panel">Loading real textures and furniture…</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1166,8 +1166,8 @@ B(30.445, 0.38, 20.4125, 0.06, 2.44, 0.375, FRONT); B(31.375, 2.3, 20.4125, 1.8,
 B(27.94, 0, 26.35, 5.08, 0.36, 0.05, KICK);
 fronts('x', 30.475, -1, 20.6, 0.38, 2.82, [[1.8,'dd'], [1.25,'d'], [2.5,'k'], [0.225,'f']]);          // sink doors, door, drawers under the hob
 const opBefore = OPENABLE.length;
-fronts('z', 26.375, -1, 27.4, 0.38, 2.82, [[1.3,'d',1], [1.775,'c']]);   // mixer-lift door (hinged on the corner side, clear of the microwave pull-out), corner pull-out (the 2'0" microwave pull-out is built below)
-const MIXDOOR = OPENABLE.slice(opBefore).find(o => o.k === 'r');   // last door: swing-out corner baskets use the blind corner
+fronts('z', 26.375, -1, 25.4, 0.38, 2.82, [[2.0,'d',-1], [1.3,'d',1], [1.775,'c']]);   // mixer-lift door (hinged on the corner side, clear of the microwave pull-out), corner pull-out (the 2'0" microwave pull-out is built below)
+const [MWDOOR, MIXDOOR] = OPENABLE.slice(opBefore).filter(o => o.k === 'r');   // microwave door hinged on the fridge side, mixer door on the corner side   // last door: swing-out corner baskets use the blind corner
 // IFB 30BRC2 convection microwave, 539 x 300 x 440 mm (W x H x D): rides on the pull-out tray in the base cabinet (built below)
 const MWG = item(26.4, 27.17, Math.PI, 1.77, 1.44, (g,w,d) => {
   RB(0, 0, 0, w, 0.98, d, M('#16171a', {roughness:.35}), g, 0.05);                     // black body
@@ -1186,13 +1186,17 @@ const MWG = item(26.4, 27.17, Math.PI, 1.77, 1.44, (g,w,d) => {
 // MICROWAVE PULL-OUT: the IFB sits on a full-extension, soft-close tray (rated 50 kg) inside the 2'0" base cabinet, so the
 // worktop stays free. Pull the front and the microwave rolls right out of the cabinet: all its sides, the vented left
 // side included, are in open air while it runs. Push it back when done. Storage for baking trays below it.
-const MWPULL = slideG(scene, 0, -1.65); MWPULL.add(MWG);
-{ const g = MWPULL, fz = 26.375 - 0.03;
-  B(26.4, 0.38 + 0.0175, fz, 2.0 - 0.035, 2.44 - 0.035, 0.06, FRONT, g);                       // front
-  B(26.4, 2.55, fz - 0.07, 1.1, 0.05, 0.04, HND, g);                                             // bronze pull along the top
-  B(26.4, 1.5, 27.17, 1.86, 0.04, 1.55, M('#d8d4cc', {metalness:.3, roughness:.4}), g);          // microwave tray
-  B(26.4, 0.5, 27.17, 1.86, 0.03, 1.55, M('#d8d4cc', {metalness:.3, roughness:.4}), g);          // bottom tray: baking trays, grill rack
-  for (const x of [25.48, 27.32]) B(x, 0.5, 27.17, 0.03, 1.04, 1.55, M('#bfc3c7', {metalness:.8, roughness:.3}), g);   // side frames on the runners
+// The cabinet front is an ordinary door hinged on the fridge side. Behind it, the tray rolls out on its own, so nothing
+// stands in front of the microwave: its door (hinged on its left) swings open freely. Tap the cabinet door: the door opens,
+// then the tray rolls out. Tap again: the tray rolls in first, then the door closes.
+const MWTRAY = new THREE.Group(); scene.add(MWTRAY); MWTRAY.add(MWG);
+{ const g = MWTRAY, ST = M('#d8d4cc', {metalness:.3, roughness:.4}), FR = M('#bfc3c7', {metalness:.8, roughness:.3});
+  B(26.4, 1.5, 27.17, 1.86, 0.04, 1.55, ST, g);                                                  // microwave tray
+  B(26.4, 1.36, 26.42, 1.86, 0.18, 0.03, ST, g); B(26.4, 1.4, 26.38, 0.9, 0.05, 0.04, HND, g);    // tray front lip with a pull
+  B(26.4, 0.5, 27.17, 1.86, 0.03, 1.55, ST, g);                                                  // lower tray: baking trays, grill rack
+  for (const x of [25.48, 27.32]) B(x, 0.5, 27.17, 0.03, 1.04, 1.55, FR, g);                     // side frames on the runners
+  const o = {g, k:'tray', open:false, t:0, dz:-1.65}; OPENABLE.push(o);
+  if (MWDOOR) { o.link = MWDOOR; MWDOOR.link = o; MWDOOR.waitFor = o; }
 }
 // MIXER LIFT for the Sujata mixer: open the wide door below and a sprung shelf swings up and out on two chrome arms,
 // locking level with the worktop in front of it. A socket inside the cabinet keeps the mixer plugged in. Close the door
@@ -1208,7 +1212,7 @@ const MWPULL = slideG(scene, 0, -1.65); MWPULL.add(MWG);
   g.position.set(28.05, 0.9, 27.25);
   const o = {g, k:'lift', open:false, t:0, from:[28.05, 0.9, 27.25], to:[28.05, 2.91, 25.75]};
   OPENABLE.push(o);
-  if (MIXDOOR) { o.link = MIXDOOR; MIXDOOR.link = o; }
+  if (MIXDOOR) { o.link = MIXDOOR; MIXDOOR.link = o; MIXDOOR.waitFor = o; }
 }
 
 B(29.6, 0.012, 23.6, 1.9, 0.02, 3.4, M('#ffffff', {map: canvasTex(64, 128, (x, w, h) => { for (let y = 0; y < h; y += 8) { x.fillStyle = ['#e9e4da','#8f8a82','#d8d2c6','#5f5b55'][(y/8) % 4]; x.fillRect(0, y, w, 8); } }), roughness:1}), scene, false);   // striped cotton runner in front of the hob
@@ -2182,8 +2186,8 @@ function placeElec() {
         [23.915,25.885,5.5,5.95,'app','Faber 60 cm curved-glass chimney',1.57],[23.915,25.885,5.95,7.4,'door','Over chimney (duct inside)',1.1],[25.885,27.075,5.0,7.4,'flap','Glass lift-up flaps',1.1],[27.075,28.175,5.0,9.42,'fixed','Corner block',1.1],
         [20.225,21.3,7.4,9.42,'door','Loft',1.1],[21.3,22.4,7.4,9.42,'door','Loft',1.1],[22.4,23.915,7.4,9.42,'door','Loft',1.1],[23.915,25.885,7.4,9.42,'door','Loft',1.1],[25.885,27.075,7.4,9.42,'door','Loft',1.1]]},
     {k:'kitFridge', room:'Kitchen', t:'Kitchen · fridge wall (fridge, microwave, pull-outs)', axis:'z', plane:28.175, u0:22.725, u1:32.275, flip:true,
-     note:'Fridge: Samsung 236 L double door, 555 W × 1545 H × 637 D mm (with handle). Keep 3" between the fridge and the side wall so its doors open past 90°, and 2" behind it for air. Worktop stays clear: the microwave rides on a full-extension soft-close pull-out (50 kg runners, 550 mm) in the 2\'0" base cabinet, tray 1\'6½" above the floor; pull it out to cook so its vented left side is in open air. Mixer lift (compact type for a 400 mm cabinet, about 10 kg) behind the 1\'3½" door: the shelf locks at worktop height. Check the lift fits 400 mm before buying; most need 450 mm.',
-     B:[[22.975,24.795,0,5.07,'app','Fridge Samsung 236 L · 555 × 1545 × 637 mm',2.09],[25.4,32.275,0,0.36,'plinth','Plinth',1.7],[25.4,27.4,0.38,2.82,'drawer','Microwave pull-out (full extension)',1.8],[27.4,28.7,0.38,2.82,'door','Mixer lift: 1 door',1.8],
+     note:'Fridge: Samsung 236 L double door, 555 W × 1545 H × 637 D mm (with handle). Keep 3" between the fridge and the side wall so its doors open past 90°, and 2" behind it for air. Worktop stays clear: the microwave rides on a full-extension soft-close tray (50 kg runners, 550 mm) in the 2\'0" base cabinet, tray 1\'6½" above the floor. The cabinet front is a separate door hinged on the fridge side (use 165° hinges so it folds right back): open it, roll the tray out, and the microwave door opens freely. Cook with the tray out so its vented left side is in open air. Mixer lift (compact type for a 400 mm cabinet, about 10 kg) behind the 1\'3½" door: the shelf locks at worktop height. Check the lift fits 400 mm before buying; most need 450 mm.',
+     B:[[22.975,24.795,0,5.07,'app','Fridge Samsung 236 L · 555 × 1545 × 637 mm',2.09],[25.4,32.275,0,0.36,'plinth','Plinth',1.7],[25.4,27.4,0.38,2.82,'door','Microwave: 1 door + pull-out tray',1.8],[27.4,28.7,0.38,2.82,'door','Mixer lift: 1 door',1.8],
         [28.7,30.475,0.38,2.82,'door','Corner pull-out (2 baskets)',1.8],[30.475,32.275,0.38,2.82,'fixed','Hob-run corner',1.8],[25.4,32.275,2.85,2.97,'top','Worktop (stone)',1.95],
         [25.515,27.285,1.54,2.52,'app','Microwave IFB 30BRC2 (on the pull-out)',1.44],
         [22.725,24.075,5.5,7.4,'door','Over fridge: 1 door',1.1],[24.075,25.425,5.5,7.4,'door','Over fridge: 1 door',1.1],
@@ -2434,6 +2438,8 @@ function loop(now) {
     for (const o of OPENABLE) {
       if (o.k === 'lift') { o.t += ((o.open ? 1 : 0) - o.t)*k*0.8; const q = Math.max(0, (o.t - 0.3)/0.7), a = q*Math.PI/2;   // waits for the door, then swings up in an arc
         o.g.position.set(o.from[0], o.from[1] + (o.to[1] - o.from[1])*Math.sin(a), o.from[2] + (o.to[2] - o.from[2])*(1 - Math.cos(a))); continue; }
+      if (o.k === 'tray') { o.t += ((o.open ? 1 : 0) - o.t)*k*0.8; const q = Math.max(0, (o.t - 0.3)/0.7); o.g.position.z = o.dz*(1 - (1 - q)*(1 - q)); continue; }
+      if (o.k === 'r' && o.waitFor && !o.open && o.waitFor.t > 0.3) continue;              // door stays open until the tray or lift is back inside
       if (o.k === 'r') o.g.rotation.y += ((o.open ? o.a : 0) - o.g.rotation.y)*k;
       else if (o.k === 'rx') o.g.rotation.x += ((o.open ? o.a : 0) - o.g.rotation.x)*k;
       else if (o.k === 'rz') o.g.rotation.z += ((o.open ? o.a : 0) - o.g.rotation.z)*k;
